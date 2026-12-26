@@ -1,0 +1,2739 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[    110015,       2731]
+NotebookOptionsPosition[    107857,       2694]
+NotebookOutlinePosition[    108271,       2711]
+CellTagsIndexPosition[    108228,       2708]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ClearAll", "[", 
+   RowBox[{
+   "s1", ",", "s2", ",", "r", ",", "\[Theta]1", ",", "\[Theta]2", ",", "xx", ",",
+     "EN"}], "]"}], ";"}], "\n", 
+ RowBox[{"Needs", "[", "\"\<Wolfram`QuantumFramework`\>\"", "]"}], "\n", 
+ RowBox[{"Needs", "[", "\"\<Wolfram`QuantumFramework`SecondQuantization`\>\"",
+   "]"}]}], "Input",
+ CellMargins->{{62.790669856459466`, 31.7751196172253}, {5., 8.}},
+ FontFamily->"Arno Pro SmText",
+ FontSize->14,
+ FontWeight->"Normal",
+ CellLabel->"In[1]:=",ExpressionUUID->"2d5e127c-9979-4a3a-a530-e587739806fa"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"\[Mu]", "=", 
+   RowBox[{"\[Pi]", "/", "2."}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"\[Delta]1", "=", 
+   RowBox[{"\[Delta]2", "=", 
+    RowBox[{"\[Pi]", "/", "2."}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"\[Theta]2", "=", "\[Theta]1"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"r", "=", "1"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"\[CurlyPhi]", "=", 
+   RowBox[{"\[Pi]", "/", "2."}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"s2", "=", "s1"}], ";"}]}], "Input",
+ CellMargins->{{62.790669856459466`, 31.7751196172253}, {5., 8.}},
+ FontFamily->"Arno Pro SmText",
+ FontSize->14,
+ FontWeight->"Normal",
+ CellLabel->"In[4]:=",ExpressionUUID->"d59ea931-7ef9-4bc2-ada7-06be7bff329f"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"\[Alpha]", "=", 
+   RowBox[{"r", " ", 
+    RowBox[{"Exp", "[", 
+     RowBox[{"I", " ", "\[Mu]"}], "]"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"A", "=", 
+   RowBox[{
+    RowBox[{"Exp", "[", 
+     RowBox[{"I", " ", "\[Delta]1"}], "]"}], " ", 
+    RowBox[{"Tan", "[", 
+     RowBox[{"\[Theta]1", "/", "2"}], "]"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"B", "=", 
+   RowBox[{
+    RowBox[{"-", "I"}], " ", 
+    RowBox[{"Exp", "[", 
+     RowBox[{"I", " ", "\[Delta]2"}], "]"}], " ", 
+    RowBox[{"Tan", "[", 
+     RowBox[{"\[Theta]2", "/", "2"}], "]"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"\|01d4a9", "=", 
+   RowBox[{"1", "/", 
+    RowBox[{"Sqrt", "[", 
+     RowBox[{"2", " ", 
+      RowBox[{"(", 
+       RowBox[{"1", "+", 
+        RowBox[{"Exp", "[", 
+         RowBox[{"-", 
+          RowBox[{
+           RowBox[{"Abs", "[", "\[Alpha]", "]"}], "^", "2"}]}], "]"}]}], 
+       ")"}]}], "]"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"AA", "=", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"1", "+", "A"}], ")"}], " ", 
+    RowBox[{"(", 
+     RowBox[{"1", "+", "B"}], ")"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"BB", "=", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"1", "-", "A"}], ")"}], " ", 
+    RowBox[{"(", 
+     RowBox[{"1", "+", "B"}], ")"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"CC", "=", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"1", "+", "A"}], ")"}], " ", 
+    RowBox[{"(", 
+     RowBox[{"1", "-", "B"}], ")"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"DD", "=", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"1", "-", "A"}], ")"}], " ", 
+    RowBox[{"(", 
+     RowBox[{"1", "-", "B"}], ")"}]}]}], ";"}]}], "Input",
+ CellMargins->{{62.790669856459466`, 31.7751196172253}, {5., 8.}},
+ FontFamily->"Arno Pro SmText",
+ FontSize->14,
+ FontWeight->"Normal",
+ CellLabel->"In[10]:=",ExpressionUUID->"b4b80bd0-950e-4970-a816-ff60693e836a"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"SetFockSpaceSize", "[", "16", "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"a", "=", 
+   RowBox[{"AnnihilationOperator", "[", "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"b", "=", 
+   RowBox[{"QuantumOperator", "[", 
+    RowBox[{"a", ",", 
+     RowBox[{"{", "2", "}"}]}], "]"}]}], ";"}]}], "Input",
+ CellMargins->{{62.790669856459466`, 31.7751196172253}, {5., 8.}},
+ FontFamily->"Arno Pro SmText",
+ FontSize->14,
+ FontWeight->"Normal",
+ CellLabel->"In[18]:=",ExpressionUUID->"7f4bab53-50c2-4f87-b4af-cc5243c16dd5"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"$Assumptions", "=", 
+   RowBox[{"Element", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"s1", ",", "s2"}], "}"}], ",", "Reals"}], "]"}]}], 
+  ";"}]], "Input",
+ CellMargins->{{62.790669856459466`, 31.7751196172253}, {5., 8.}},
+ FontFamily->"Arno Pro SmText",
+ FontSize->14,
+ FontWeight->"Normal",
+ CellLabel->"In[21]:=",ExpressionUUID->"6ab1fb8f-9717-499b-a9ad-412596f38bea"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"Mode1", "=", 
+   RowBox[{"QuantumState", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Exp", "[", 
+       RowBox[{
+        RowBox[{"-", "I"}], " ", 
+        RowBox[{"Im", "[", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"s1", " ", "\[Alpha]"}], ")"}], "/", "2"}], "]"}]}], "]"}],
+       " ", 
+      RowBox[{"QuantumTensorProduct", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"CoherentState", "[", "]"}], "[", 
+         RowBox[{"s2", "/", "2"}], "]"}], ",", 
+        RowBox[{
+         RowBox[{"CoherentState", "[", "]"}], "[", 
+         RowBox[{"\[Alpha]", "+", 
+          RowBox[{"(", 
+           RowBox[{"s1", "/", "2"}], ")"}]}], "]"}]}], "]"}]}], "+", 
+     RowBox[{
+      RowBox[{"Exp", "[", 
+       RowBox[{
+        RowBox[{"-", "I"}], " ", 
+        RowBox[{"Im", "[", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"s2", " ", "\[Alpha]", " ", 
+            RowBox[{"E", "^", 
+             RowBox[{"(", 
+              RowBox[{"I", " ", "\[CurlyPhi]"}], ")"}]}]}], ")"}], "/", "2"}],
+          "]"}]}], "]"}], " ", 
+      RowBox[{"QuantumTensorProduct", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"CoherentState", "[", "]"}], "[", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"s2", "/", "2"}], ")"}], "+", 
+          RowBox[{"\[Alpha]", " ", 
+           RowBox[{"E", "^", 
+            RowBox[{"(", 
+             RowBox[{"I", " ", "\[CurlyPhi]"}], ")"}]}]}]}], "]"}], ",", 
+        RowBox[{
+         RowBox[{"CoherentState", "[", "]"}], "[", 
+         RowBox[{"s1", "/", "2"}], "]"}]}], "]"}]}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Mode2", "=", 
+   RowBox[{"QuantumState", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Exp", "[", 
+       RowBox[{"I", " ", 
+        RowBox[{"Im", "[", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"s1", " ", "\[Alpha]"}], ")"}], "/", "2"}], "]"}]}], "]"}],
+       " ", 
+      RowBox[{"QuantumTensorProduct", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"CoherentState", "[", "]"}], "[", 
+         RowBox[{"s2", "/", "2"}], "]"}], ",", 
+        RowBox[{
+         RowBox[{"CoherentState", "[", "]"}], "[", 
+         RowBox[{"\[Alpha]", "-", 
+          RowBox[{"(", 
+           RowBox[{"s1", "/", "2"}], ")"}]}], "]"}]}], "]"}]}], "+", 
+     RowBox[{
+      RowBox[{"Exp", "[", 
+       RowBox[{
+        RowBox[{"-", "I"}], " ", 
+        RowBox[{"Im", "[", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"s2", " ", "\[Alpha]", " ", 
+            RowBox[{"E", "^", 
+             RowBox[{"(", 
+              RowBox[{"I", " ", "\[CurlyPhi]"}], ")"}]}]}], ")"}], "/", "2"}],
+          "]"}]}], "]"}], " ", 
+      RowBox[{"QuantumTensorProduct", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"CoherentState", "[", "]"}], "[", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"s2", "/", "2"}], ")"}], "+", 
+          RowBox[{"\[Alpha]", " ", 
+           RowBox[{"E", "^", 
+            RowBox[{"(", 
+             RowBox[{"I", " ", "\[CurlyPhi]"}], ")"}]}]}]}], "]"}], ",", 
+        RowBox[{
+         RowBox[{"CoherentState", "[", "]"}], "[", 
+         RowBox[{
+          RowBox[{"-", "s1"}], "/", "2"}], "]"}]}], "]"}]}]}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Mode3", "=", 
+   RowBox[{"QuantumState", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Exp", "[", 
+       RowBox[{
+        RowBox[{"-", "I"}], " ", 
+        RowBox[{"Im", "[", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"s1", " ", "\[Alpha]"}], ")"}], "/", "2"}], "]"}]}], "]"}],
+       " ", 
+      RowBox[{"QuantumTensorProduct", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"CoherentState", "[", "]"}], "[", 
+         RowBox[{
+          RowBox[{"-", "s2"}], "/", "2"}], "]"}], ",", 
+        RowBox[{
+         RowBox[{"CoherentState", "[", "]"}], "[", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"s1", "/", "2"}], ")"}], "+", "\[Alpha]"}], "]"}]}], 
+       "]"}]}], "+", 
+     RowBox[{
+      RowBox[{"Exp", "[", 
+       RowBox[{"I", " ", 
+        RowBox[{"Im", "[", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"s2", " ", "\[Alpha]", " ", 
+            RowBox[{"E", "^", 
+             RowBox[{"(", 
+              RowBox[{"I", " ", "\[CurlyPhi]"}], ")"}]}]}], ")"}], "/", "2"}],
+          "]"}]}], "]"}], " ", 
+      RowBox[{"QuantumTensorProduct", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"CoherentState", "[", "]"}], "[", 
+         RowBox[{
+          RowBox[{"\[Alpha]", " ", 
+           RowBox[{"E", "^", 
+            RowBox[{"(", 
+             RowBox[{"I", " ", "\[CurlyPhi]"}], ")"}]}]}], "-", 
+          RowBox[{"(", 
+           RowBox[{"s2", "/", "2"}], ")"}]}], "]"}], ",", 
+        RowBox[{
+         RowBox[{"CoherentState", "[", "]"}], "[", 
+         RowBox[{"s1", "/", "2"}], "]"}]}], "]"}]}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Mode4", "=", 
+    RowBox[{"QuantumState", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"Exp", "[", 
+        RowBox[{"I", " ", 
+         RowBox[{"Im", "[", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{"s1", " ", "\[Alpha]"}], ")"}], "/", "2"}], "]"}]}], 
+        "]"}], " ", 
+       RowBox[{"QuantumTensorProduct", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"CoherentState", "[", "]"}], "[", 
+          RowBox[{
+           RowBox[{"-", "s2"}], "/", "2"}], "]"}], ",", 
+         RowBox[{
+          RowBox[{"CoherentState", "[", "]"}], "[", 
+          RowBox[{"\[Alpha]", "-", 
+           RowBox[{"(", 
+            RowBox[{"s1", "/", "2"}], ")"}]}], "]"}]}], "]"}]}], "+", 
+      RowBox[{
+       RowBox[{"Exp", "[", 
+        RowBox[{"I", " ", 
+         RowBox[{"Im", "[", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{"s2", " ", "\[Alpha]", " ", 
+             RowBox[{"E", "^", 
+              RowBox[{"(", 
+               RowBox[{"I", " ", "\[CurlyPhi]"}], ")"}]}]}], ")"}], "/", 
+           "2"}], "]"}]}], "]"}], " ", 
+       RowBox[{"QuantumTensorProduct", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"CoherentState", "[", "]"}], "[", 
+          RowBox[{
+           RowBox[{"\[Alpha]", " ", 
+            RowBox[{"E", "^", 
+             RowBox[{"(", 
+              RowBox[{"I", " ", "\[CurlyPhi]"}], ")"}]}]}], "-", 
+           RowBox[{"(", 
+            RowBox[{"s2", "/", "2"}], ")"}]}], "]"}], ",", 
+         RowBox[{
+          RowBox[{"CoherentState", "[", "]"}], "[", 
+          RowBox[{
+           RowBox[{"-", "s1"}], "/", "2"}], "]"}]}], "]"}]}]}], "]"}]}], 
+   ";"}], "\[IndentingNewLine]"}], "\n", 
+ RowBox[{
+  RowBox[{"\[CapitalPhi]", "=", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"1", "/", "4"}], ")"}], " ", "\|01d4a9", " ", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"AA", "*", "Mode1"}], "+", 
+      RowBox[{"BB", "*", "Mode2"}], "+", 
+      RowBox[{"CC", "*", "Mode3"}], "+", 
+      RowBox[{"DD", "*", "Mode4"}]}], ")"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"\[Psi]", "=", 
+   RowBox[{"QuantumState", "[", 
+    RowBox[{"\[CapitalPhi]", ",", 
+     RowBox[{"\"\<Parameters\>\"", "->", 
+      RowBox[{"{", 
+       RowBox[{"\[Theta]1", ",", "s1"}], "}"}]}]}], "]"}]}], ";"}]}], "Input",\
+
+ CellMargins->{{62.790669856459466`, 31.7751196172253}, {5., 8.}},
+ FontFamily->"Arno Pro SmText",
+ FontSize->14,
+ FontWeight->"Normal",
+ CellLabel->"In[22]:=",ExpressionUUID->"cfe28c88-aef9-4396-b999-8b8da446d78c"],
+
+Cell[BoxData[
+ RowBox[{"(*", 
+  RowBox[{
+   RowBox[{"SetFockSpaceSize", "[", "16", "]"}], ";"}], "*)"}]], "Input",
+ CellMargins->{{58.67596762870048, 10.}, {1., 1.}},
+ FontFamily->"Arno Pro SmText",
+ FontSize->14,
+ FontWeight->"Normal",
+ CellLabel->"In[28]:=",ExpressionUUID->"ce78ced8-1782-4cd3-87a4-1cfe096c1808"],
+
+Cell[BoxData[
+ RowBox[{"(*", 
+  RowBox[{
+   RowBox[{"a", "=", 
+    RowBox[{"AnnihilationOperator", "[", "]"}]}], ";", "\[IndentingNewLine]", 
+   
+   RowBox[{"b", "=", 
+    RowBox[{"QuantumOperator", "[", 
+     RowBox[{"a", ",", 
+      RowBox[{"{", "2", "}"}]}], "]"}]}], ";"}], "*)"}]], "Input",
+ CellMargins->{{58.67596762870048, 10.}, {1., 1.}},
+ FontFamily->"Arno Pro SmText",
+ FontSize->14,
+ FontWeight->"Normal",
+ CellLabel->"In[29]:=",ExpressionUUID->"28aa9fd7-f04e-4e48-baf9-3903ecd6c8d3"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"x1", "=", 
+    RowBox[{"a", "@", "b"}]}], ";"}], "  "}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"x2", "=", 
+   RowBox[{
+    RowBox[{"a", "[", "\"\<Dagger\>\"", "]"}], "@", "a"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"x3", "=", 
+   RowBox[{
+    RowBox[{"b", "[", "\"\<Dagger\>\"", "]"}], "@", "b"}]}], ";"}]}], "Input",\
+
+ CellMargins->{{58.67596762870048, 10.}, {1., 1.}},
+ FontFamily->"Arno Pro SmText",
+ FontSize->14,
+ FontWeight->"Normal",
+ CellLabel->"In[30]:=",ExpressionUUID->"7ae9aefd-d52c-4e82-97f6-8c7bea7f9cfb"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"xx", "[", 
+    RowBox[{"\[Theta]1_", ",", "s1_"}], "]"}], ":=", 
+   RowBox[{"With", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"p", "=", 
+       RowBox[{
+        RowBox[{"\[Psi]", "[", 
+         RowBox[{"\[Theta]1", ",", "s1"}], "]"}], "[", "\"\<Normalize\>\"", 
+        "]"}]}], "}"}], ",", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{"p", "[", "\"\<Dagger\>\"", "]"}], "[", 
+          RowBox[{"#1", "[", "p", "]"}], "]"}], "[", "\"\<Scalar\>\"", "]"}], 
+        "&"}], ")"}], "/@", 
+      RowBox[{"{", 
+       RowBox[{"x1", ",", "x2", ",", "x3"}], "}"}]}]}], "]"}]}], 
+  ";"}]], "Input",
+ CellMargins->{{58.67596762870048, 10.}, {1., 1.}},
+ FontFamily->"Arno Pro SmText",
+ FontSize->14,
+ FontWeight->"Normal",
+ CellLabel->"In[33]:=",ExpressionUUID->"2b6499bf-a34e-4741-82eb-58350bcf8955"],
+
+Cell[BoxData[
+ RowBox[{"(*", 
+  RowBox[{
+   RowBox[{"\[Mu]", "=", 
+    RowBox[{"\[Pi]", "/", "2"}]}], ";", "\[IndentingNewLine]", 
+   RowBox[{"\[Delta]1", "=", 
+    RowBox[{"\[Delta]2", "=", 
+     RowBox[{"\[Pi]", "/", "2"}]}]}], ";", "\[IndentingNewLine]", 
+   RowBox[{"\[Theta]1", "=", 
+    RowBox[{"\[Theta]2", "=", 
+     RowBox[{"4", 
+      RowBox[{"\[Pi]", "/", "5"}]}]}]}], ";", "\[IndentingNewLine]", 
+   RowBox[{"\[Beta]", "=", 
+    RowBox[{"\[Pi]", "/", "2"}]}], ";", "\[IndentingNewLine]", 
+   RowBox[{"s2", "=", "s1"}], ";"}], "*)"}]], "Input",
+ CellMargins->{{58.67596762870048, 10.}, {1., 1.}},
+ FontFamily->"Arno Pro SmText",
+ FontSize->14,
+ FontWeight->"Normal",
+ CellLabel->"In[34]:=",ExpressionUUID->"95f0ef69-5ddb-4f11-8b05-7ec7659f326b"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"EN", "[", 
+    RowBox[{"\[Theta]1_", ",", "s1_"}], "]"}], ":=", 
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"xx1", ",", "xx2", ",", "xx3"}], "}"}], ",", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"xx1", ",", "xx2", ",", "xx3"}], "}"}], "=", 
+       RowBox[{"xx", "[", 
+        RowBox[{"\[Theta]1", ",", "s1"}], "]"}]}], ";", 
+      RowBox[{
+       RowBox[{"Re", "[", 
+        RowBox[{"xx2", " ", "xx3"}], "]"}], "-", 
+       SuperscriptBox[
+        RowBox[{"Abs", "[", "xx1", "]"}], "2"]}]}]}], "]"}]}], ";"}]], "Input",\
+
+ CellMargins->{{58.67596762870048, 10.}, {1., 1.}},
+ FontFamily->"Arno Pro SmText",
+ FontSize->14,
+ FontWeight->"Normal",
+ CellLabel->"In[35]:=",ExpressionUUID->"b1cc8336-983a-4468-8cdf-fde4fe2c0d48"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"range", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"\[Pi]", "/", "5"}], ",", 
+     RowBox[{"2", 
+      RowBox[{"\[Pi]", "/", "5"}]}], ",", 
+     RowBox[{"3", 
+      RowBox[{"\[Pi]", "/", "5"}]}], ",", 
+     RowBox[{"4", 
+      RowBox[{"\[Pi]", "/", "5"}]}]}], "}"}]}], ";"}]], "Input",
+ CellMargins->{{58.67596762870048, 10.}, {1., 1.}},
+ FontFamily->"Arno Pro SmText",
+ FontSize->14,
+ FontWeight->"Normal",
+ CellLabel->"In[36]:=",ExpressionUUID->"c340f6af-aaec-499a-9a3f-b30a54ed0a19"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"fig5bData", "=", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"s1", ",", 
+       RowBox[{"EN", "[", 
+        RowBox[{"\[Theta]1", ",", "s1"}], "]"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"\[Theta]1", ",", "range"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"s1", ",", 
+       RowBox[{"N", "[", 
+        RowBox[{"Subdivide", "[", 
+         RowBox[{"0", ",", "1", ",", "20"}], "]"}], "]"}]}], "}"}]}], "]"}]}],
+   ";"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", 
+  RowBox[{"\"\<Fig. 5(b)   r = 1,  s1 = s2 = 0.5,  theta1 = theta2 = 4 Pi/5   \
+  E = \>\"", ",", 
+   RowBox[{"NumberForm", "[", 
+    RowBox[{
+     RowBox[{"Part", "[", 
+      RowBox[{"fig5bData", ",", "4", ",", "11", ",", "2"}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"12", ",", "10"}], "}"}]}], "]"}]}], "]"}]}], "Input",
+ CellLabel->"In[37]:=",ExpressionUUID->"73e38fc6-e33d-43b1-b81e-2dd172eb8714"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"Fig. 5(b)   r = 1,  s1 = s2 = 0.5,  theta1 = theta2 = 4 Pi/5   \
+  E = \"\>", "\[InvisibleSpace]", 
+   TagBox[
+    InterpretationBox[
+     StyleBox["\<\"-0.0480542768\"\>",
+      ShowStringCharacters->False],
+     -0.04805427683865948,
+     AutoDelete->True],
+    NumberForm[#, {12, 10}]& ]}],
+  SequenceForm[
+  "Fig. 5(b)   r = 1,  s1 = s2 = 0.5,  theta1 = theta2 = 4 Pi/5     E = ", 
+   NumberForm[-0.04805427683865948, {12, 10}]],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.007251224817684*^9},
+ CellLabel->
+  "During evaluation of \
+In[37]:=",ExpressionUUID->"aa6d13de-ef7b-485a-a5ee-25a8047ea3f7"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"x", "=", 
+   RowBox[{"ListPlot", "[", 
+    RowBox[{"fig5bData", ",", 
+     RowBox[{"Joined", "\[Rule]", "True"}], ",", 
+     RowBox[{"PlotMarkers", "\[Rule]", "\"\<OpenMarkers\>\""}], ",", 
+     RowBox[{"PlotTheme", "\[Rule]", "\"\<Default\>\""}], ",", 
+     RowBox[{"AspectRatio", "\[Rule]", "0.618`"}], ",", 
+     RowBox[{"ImageSize", "\[Rule]", "600"}], ",", 
+     RowBox[{"PlotRange", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"-", "0.1`"}], ",", "0.5`"}], "}"}]}], ",", 
+     RowBox[{"LabelStyle", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"FontFamily", "\[Rule]", "\"\<Times New Roman\>\""}], ",", 
+        "15", ",", 
+        TemplateBox[<|"color" -> GrayLevel[0]|>,
+         "GrayLevelColorSwatchTemplate"], ",", "Bold"}], "}"}]}], ",", 
+     RowBox[{"FrameStyle", "\[Rule]", 
+      RowBox[{"Directive", "[", 
+       RowBox[{"Black", ",", 
+        RowBox[{"Thickness", "[", "0.005`", "]"}]}], "]"}]}], ",", 
+     RowBox[{"FrameTicksStyle", "\[Rule]", 
+      RowBox[{"Directive", "[", 
+       RowBox[{"Black", ",", "14", ",", "Bold", ",", 
+        RowBox[{"Thickness", "[", "0.005`", "]"}]}], "]"}]}], ",", 
+     RowBox[{"PlotStyle", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          TemplateBox[<|"color" -> RGBColor[0.9, 0.2, 0.2, 0.6]|>,
+           "RGBColorSwatchTemplate"], ",", 
+          RowBox[{"Dashing", "[", "0.01`", "]"}]}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{
+          TemplateBox[<|"color" -> RGBColor[0.2, 0.4, 0.9, 1]|>,
+           "RGBColorSwatchTemplate"], ",", "Dotted"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{
+          TemplateBox[<|"color" -> RGBColor[0.1, 0.7, 0.3, 1]|>,
+           "RGBColorSwatchTemplate"], ",", "Dashed"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{
+          TemplateBox[<|"color" -> RGBColor[1, 0.5, 0, 1]|>,
+           "RGBColorSwatchTemplate"], ",", "DotDashed"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{
+          TemplateBox[<|"color" -> RGBColor[0.6, 0.1, 0.6, 1]|>,
+           "RGBColorSwatchTemplate"], ",", 
+          RowBox[{"Dashing", "[", "0.02`", "]"}]}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{
+          TemplateBox[<|"color" -> RGBColor[0.1, 0.4, 1, 0.8]|>,
+           "RGBColorSwatchTemplate"], ",", 
+          RowBox[{"Dashing", "[", "0.05`", "]"}]}], "}"}]}], "}"}]}], ",", 
+     RowBox[{"PlotLegends", "\[Rule]", 
+      RowBox[{"Placed", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           
+           InterpretationBox["\"\<\\!\\(\\*SubscriptBox[\\(\[Theta]\\), \
+\\(1\\)]\\)=\\!\\(\\*SubscriptBox[\\(\[Theta]\\), \
+\\(2\\)]\\)=\\!\\(\\*RowBox[{\\\"#1\\\"}]\\)\>\"",
+            StringForm[
+            "\!\(\*SubscriptBox[\(\[Theta]\), \(1\)]\)=\!\(\*SubscriptBox[\(\
+\[Theta]\), \(2\)]\)=``", #],
+            Editable->False], "&"}], ")"}], "/@", "range"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"Left", ",", "Top"}], "}"}]}], "]"}]}], ",", 
+     RowBox[{"FrameLabel", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"\"\<\\!\\(\\*SubscriptBox[\\(s\\), \
+\\(1\\)]\\)=\\!\\(\\*SubscriptBox[\\(s\\), \\(2\\)]\\)\>\"", 
+        ",", "\"\<E\>\""}], "}"}]}], ",", 
+     RowBox[{"Frame", "\[Rule]", "True"}]}], "]"}]}], ";", 
+  RowBox[{"x", "=", 
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+      "viewMain$", ",", "viewLegendParts$", ",", "viewLegend$", ",", 
+       "viewTicks$"}], "}"}], ",", 
+     RowBox[{
+      RowBox[{"viewMain$", "=", 
+       RowBox[{"First", "[", "x", "]"}]}], ";", 
+      RowBox[{"viewLegendParts$", "=", 
+       RowBox[{"First", "[", 
+        RowBox[{"Cases", "[", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{"x", "\[LeftDoubleBracket]", 
+            RowBox[{"2", ",", "1"}], "\[RightDoubleBracket]"}], "}"}], ",", 
+          RowBox[{
+           RowBox[{"legendItem", ":", 
+            RowBox[{"_LineLegend", "|", "_PointLegend"}]}], "\[RuleDelayed]", 
+           
+           RowBox[{"List", "@@", "legendItem"}]}], ",", "\[Infinity]"}], 
+         "]"}], "]"}]}], ";", 
+      RowBox[{"viewTicks$", "=", 
+       RowBox[{"FrameTicks", "/.", "\[VeryThinSpace]", 
+        RowBox[{"Options", "[", 
+         RowBox[{"viewMain$", ",", "FrameTicks"}], "]"}]}]}], ";", 
+      RowBox[{"viewTicks$", "=", 
+       RowBox[{"viewTicks$", "/.", "\[VeryThinSpace]", 
+        RowBox[{
+         RowBox[{"HoldPattern", "[", 
+          RowBox[{"Style", "[", 
+           RowBox[{"tickLabel_", ",", "tickOptions___"}], "]"}], "]"}], "\[RuleDelayed]", 
+         RowBox[{"Style", "[", 
+          RowBox[{"tickLabel", ",", 
+           RowBox[{"Sequence", "@@", 
+            RowBox[{"DeleteCases", "[", 
+             RowBox[{
+              RowBox[{"{", "tickOptions", "}"}], ",", 
+              RowBox[{"_Integer", "|", "Bold", "|", "Italic", "|", 
+               RowBox[{"(", 
+                RowBox[{
+                 RowBox[{
+                 "FontSize", "|", "FontFamily", "|", "FontWeight", "|", 
+                  "FontSlant"}], "\[Rule]", "_"}], ")"}]}]}], "]"}]}], ",", 
+           RowBox[{"FontFamily", "\[Rule]", "\"\<Times New Roman\>\""}], ",", 
+           
+           RowBox[{"FontSize", "\[Rule]", "26"}], ",", "Plain"}], "]"}]}]}]}],
+       ";", 
+      RowBox[{"viewMain$", "=", 
+       RowBox[{"Show", "[", 
+        RowBox[{"viewMain$", ",", 
+         RowBox[{"ImageSize", "\[Rule]", 
+          RowBox[{"{", 
+           RowBox[{"650", ",", "438"}], "}"}]}], ",", 
+         RowBox[{"AspectRatio", "\[Rule]", "0.618`"}], ",", 
+         RowBox[{"ImagePadding", "\[Rule]", "All"}], ",", 
+         RowBox[{"Frame", "\[Rule]", "True"}], ",", 
+         RowBox[{"Axes", "\[Rule]", "False"}], ",", 
+         RowBox[{"Background", "\[Rule]", "White"}], ",", 
+         RowBox[{"FrameStyle", "\[Rule]", 
+          RowBox[{"Directive", "[", 
+           RowBox[{"Black", ",", 
+            RowBox[{"Thickness", "[", "0.003`", "]"}]}], "]"}]}], ",", 
+         RowBox[{"FrameTicksStyle", "\[Rule]", 
+          RowBox[{"Directive", "[", 
+           RowBox[{"Black", ",", 
+            RowBox[{"FontFamily", "\[Rule]", "\"\<Times New Roman\>\""}], ",", 
+            RowBox[{"FontSize", "\[Rule]", "26"}], ",", "Plain", ",", 
+            RowBox[{"Thickness", "[", "0.003`", "]"}]}], "]"}]}], ",", 
+         RowBox[{"LabelStyle", "\[Rule]", 
+          RowBox[{"Directive", "[", 
+           RowBox[{
+            RowBox[{"FontFamily", "\[Rule]", "\"\<Times New Roman\>\""}], ",", 
+            RowBox[{"FontSize", "\[Rule]", "26"}], ",", "Plain", ",", 
+            "Black"}], "]"}]}], ",", 
+         RowBox[{"BaseStyle", "\[Rule]", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"FontFamily", "\[Rule]", "\"\<Times New Roman\>\""}], ",", 
+            RowBox[{"FontSize", "\[Rule]", "26"}]}], "}"}]}], ",", 
+         RowBox[{"FrameTicks", "\[Rule]", "viewTicks$"}], ",", 
+         RowBox[{"FrameLabel", "\[Rule]", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"Style", "[", 
+              RowBox[{"#1", ",", 
+               RowBox[{"FontFamily", "\[Rule]", "\"\<Times New Roman\>\""}], ",", 
+               RowBox[{"FontSize", "\[Rule]", "28"}], ",", "Plain", ",", 
+               "Black"}], "]"}], "&"}], ")"}], "/@", 
+           RowBox[{"{", 
+            RowBox[{
+             TemplateBox[{
+               SubscriptBox["\"s\"", "1"], "\"=\"", 
+               SubscriptBox["\"s\"", "2"]},
+              "RowDefault"], ",", "\"\<E\>\""}], "}"}]}]}], ",", 
+         RowBox[{"RotateLabel", "\[Rule]", "True"}]}], "]"}]}], ";", 
+      RowBox[{"viewLegend$", "=", 
+       RowBox[{"LineLegend", "[", 
+        RowBox[{
+         RowBox[{
+         "viewLegendParts$", "\[LeftDoubleBracket]", "1", 
+          "\[RightDoubleBracket]"}], ",", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            TemplateBox[{
+              SubscriptBox["\"\[Theta]\"", "1"], "\"=\"", 
+              SubscriptBox["\"\[Theta]\"", "2"], "\"=\"", "#1"},
+             "RowDefault"], "&"}], ")"}], "/@", "range"}], ",", 
+         RowBox[{"LabelStyle", "\[Rule]", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"FontFamily", "\[Rule]", "\"\<Times New Roman\>\""}], ",", 
+            RowBox[{"FontSize", "\[Rule]", "26"}], ",", "Plain", ",", 
+            "Black"}], "}"}]}], ",", 
+         RowBox[{"LegendMarkers", "\[Rule]", 
+          RowBox[{"(", 
+           RowBox[{"LegendMarkers", "/.", "\[VeryThinSpace]", 
+            RowBox[{"Cases", "[", 
+             RowBox[{"viewLegendParts$", ",", "_Rule"}], "]"}]}], ")"}]}], ",", 
+         RowBox[{"LegendMarkerSize", "\[Rule]", 
+          RowBox[{"{", 
+           RowBox[{"26", ",", "18"}], "}"}]}], ",", 
+         RowBox[{"LegendMargins", "\[Rule]", "0"}], ",", 
+         RowBox[{"LegendLayout", "\[Rule]", 
+          RowBox[{"{", 
+           RowBox[{"\"\<Row\>\"", ",", "2"}], "}"}]}]}], "]"}]}], ";", 
+      TemplateBox[{"viewMain$", "viewLegend$"},
+       "Legended",
+       DisplayFunction->(OverlayBox[{#, #2}, All, 2, Alignment -> {-1, 1}]& ),
+       
+       Editable->True,
+       InterpretationFunction->(RowBox[{"Legended", "[", 
+          RowBox[{#, ",", 
+            RowBox[{"Placed", "[", 
+              RowBox[{#2, ",", 
+                RowBox[{"{", 
+                  RowBox[{"Left", ",", "Top"}], "}"}]}], "]"}]}], 
+          "]"}]& )]}]}], "]"}]}]}]], "Input",
+ CellMargins->{{58.67596762870048, 10.}, {1., 1.}},
+ FontFamily->"Arno Pro SmText",
+ FontSize->14,
+ FontWeight->"Normal",
+ CellLabel->"In[39]:=",ExpressionUUID->"31982978-3327-4a15-a7d1-6dbee2270cd1"],
+
+Cell[BoxData[
+ TagBox[
+  GraphicsBox[{{{}, 
+     InterpretationBox[{
+       TagBox[{{{}, {}, 
+          TagBox[
+           {RGBColor[0.9, 0.2, 0.2], PointSize[0.011000000000000001`], 
+            AbsoluteThickness[2], Opacity[0.6], Dashing[0.01], 
+            LineBox[CompressedData["
+1:eJxTTMoPSmViYGAQBWIQDQPix9/c1Jc6aD9rJgistJ8UoHBNlBPG32nPteuD
+dcKNA/bGYHDYXq/pyZc33Qeg8iftpbiWB9eoH7CHmHbB/trUKkvX2P1Q9Zft
+pU4u6unw3GefBgbX7M9lLXltIrUXqv+mvfyKbKGaq7vtz54BgTv2r4T+SRQ0
+7oKa98C+sFN5qa7KTqj6h/b8nNf+8B7ZDjX/sX15X53d/fRtUP1P7OcoTTFX
+EN8Kte+ZPedsbg2bW5uh5r2wN66/l3Fw1yaoeS/te7Zkb+g5vBFq3mv7mtZ1
+Xx8ybISa98Ze902LQU7DBqh57+ynBipelwvcADXvg/3E5TPsvzdtsAcAXwiW
+sA==
+             "]]},
+           Annotation[#, "Charting`Private`Tag#1"]& ], 
+          TagBox[
+           {RGBColor[0.2, 0.4, 0.9], PointSize[0.011000000000000001`], 
+            AbsoluteThickness[2], Opacity[1], Dashing[{0, Small}], 
+            LineBox[CompressedData["
+1:eJxTTMoPSmViYGAQBWIQDQPix9/c1Jc6aD9rJgistDe7sNH+468DUP5Oe8a6
+3PePlhywNwaDw/ZcOy08ZJVh8iftn/tYP+36v88eYtoF+4KInO3T2vdC1V+2
+TxH+9HjD2932aWBwzV5c0CR9h90uqP6b9iIGpXODWnfYnz0DAnfsL7P7KZme
+2gY174H9IqXDiSUiW6HqH9p7nD9SeSFzM9T8x/ZMqin//pzbCNX/xD6Fc9av
+h+4boPY9szc/kcawev1aqHkv7DOL/sjNZl4NNe+l/ZP+zIUiE1dAzXttz5i0
+vbAwdhnUvDf2b+bUXpPOWwI17519G+sNnR0nFkHN+2D/htOz1qV4oT0Avx2Y
+UA==
+             "]]},
+           Annotation[#, "Charting`Private`Tag#2"]& ], 
+          TagBox[
+           {RGBColor[0.1, 0.7, 0.3], PointSize[0.011000000000000001`], 
+            AbsoluteThickness[2], Opacity[1], Dashing[{Small, Small}], 
+            LineBox[CompressedData["
+1:eJxTTMoPSmViYGAQBWIQDQOix9/c1Jc6aD9rJgistH96Zh730bMHoPyd9qc2
+f0vezHTA3hgMDtufZrll/2TnXqj8SftdDFo/qr/ssoeYdsHe5JKieubj7VD1
+l+0N+5pOOK/cYp8GBtfsdTzCpLPiN0L137RPOqS86oTBGvuzZ0Dgjr38jUnb
+zx9eCjXvgf2Gz5xVXZLzoeof2it8W/kt1mIy1PzH9g3dm67x/6uH6n9ir6Co
+d/HyyeT9EPue2b9pKWy9bdGxH2LeC3sDgZ3PDa5N2Q8x76U9h6ia95LJc/ZD
+zHtt3/DO9KTHwoX7Iea9sdc51jd1YsYSqHnv7KumSZ24MG0Z1LwP9nx37ywW
+U16xHwB+qp6B
+             "]]},
+           Annotation[#, "Charting`Private`Tag#3"]& ], 
+          TagBox[
+           {RGBColor[1, 0.5, 0], PointSize[0.011000000000000001`], 
+            AbsoluteThickness[2], Opacity[1], 
+            Dashing[{0, Small, Small, Small}], LineBox[CompressedData["
+1:eJxTTMoPSmViYGAQBWIQDQNSx9/c1Jc6aD9rJgistJc0UN/07sx+KH+nffqD
+zY38wrvsjcHgsH3J09svJh7YBJU/aS8jNoP9/ael9hDTLtjf4doxMyKiB6r+
+sr3HdtdUlcz2/WlgcM2+YIb+fPH78/dD9N+0v5B+XN6md9n+s2dA4I79DQON
+ytrclfsh5j2wN/j04tvEWSug6h/ay9xsT2qMW7IfYv5jewWmlOMPomdB9T+x
+b1iobXFhRg3Uvmf2DX/Obe/r74e674X9gaUa60Q3LYG6/6X9lTnrFwkYbYS6
+97U9x8FjVul+O+wh5r2xjzHcujO0e789xLx39ko7DRa+yzgMNe+DfdGbs0t+
+cx23BwAiqJ4z
+             "]]},
+           Annotation[#, "Charting`Private`Tag#4"]& ]}, {
+          TagBox[
+           {RGBColor[0.9, 0.2, 0.2], PointSize[0.011000000000000001`], 
+            AbsoluteThickness[2], Opacity[0.6], Dashing[0.01], 
+            GeometricTransformationBox[InsetBox[
+              FormBox[
+               StyleBox[
+                GraphicsBox[{
+                  {GrayLevel[1], DiskBox[{0, 0}, Offset[{3., 3.}, {0., 0.}]]}, 
+                  {AbsoluteThickness[1.5], Dashing[{}], 
+                   CircleBox[{0, 0}, Offset[{3., 3.}, {0., 0.}]]}}],
+                StripOnInput->False,
+                GraphicsBoxOptions->{DefaultBaseStyle->Directive[
+                  PointSize[0.011000000000000001`], 
+                  AbsoluteThickness[2], 
+                  RGBColor[0.9, 0.2, 0.2], 
+                  Opacity[0.6], 
+                  Dashing[0.01]]}],
+               TraditionalForm], {0., 0.}, Automatic, Scaled[
+              9.75]], CompressedData["
+1:eJxTTMoPSmVmYGAQBWJGIGZiQADx429u6ksdtJ81EwRW2k8KULgmygnj77Tn
+2vXBOuHGAXtjMDhsr9f05Mub7gNQ+ZP2UlzLg2vUD9hDTLtgf21qlaVr7H6o
++sv2UicX9XR47rNPA4Nr9ueylrw2kdoL1X/TXn5FtlDN1d32Z8+AwB37V0L/
+JAoad0HNe2Bf2Km8VFdlJ1T9Q3t+zmt/eI9sh5r/2L68r87ufvo2qP4n9nOU
+ppgriG+F2vfMnnM2t4bNrc1Q817YG9ffyzi4axPUvJf2PVuyN/Qc3gg177V9
+Teu6rw8ZNkLNe2Ov+6bFIKdhA9S8d/ZTAxWvywVugJr3wX7i8hn235s22AMA
+aMSWsg==
+             "]]},
+           Annotation[#, "Charting`Private`Tag#1"]& ], 
+          TagBox[
+           {RGBColor[0.2, 0.4, 0.9], PointSize[0.011000000000000001`], 
+            AbsoluteThickness[2], Opacity[1], Dashing[{0, Small}], 
+            GeometricTransformationBox[InsetBox[
+              FormBox[
+               StyleBox[
+                GraphicsBox[{
+                  {GrayLevel[1], 
+                   PolygonBox[
+                    NCache[{
+                    Offset[{0, 4}], Offset[{(-2) 3^Rational[1, 2], -2}], 
+                    Offset[{2 3^Rational[1, 2], -2}]}, {
+                    Offset[{0, 4}], Offset[{-3.4641016151377544`, -2}], 
+                    Offset[{3.4641016151377544`, -2}]}]]}, 
+                  {AbsoluteThickness[1.5], Dashing[{}], 
+                   JoinedCurveBox[NCache[
+                    Line[{Offset[{0, 4}], Offset[{(-2) 3^Rational[1, 2], -2}],
+                     Offset[{2 3^Rational[1, 2], -2}], Offset[{0, 4}]}], 
+                    Line[{Offset[{0, 4}], Offset[{-3.4641016151377544`, -2}], 
+                    Offset[{3.4641016151377544`, -2}], Offset[{0, 4}]}]],
+                    CurveClosed->True]}}],
+                StripOnInput->False,
+                GraphicsBoxOptions->{DefaultBaseStyle->Directive[
+                  PointSize[0.011000000000000001`], 
+                  AbsoluteThickness[2], 
+                  RGBColor[0.2, 0.4, 0.9], 
+                  Opacity[1], 
+                  Dashing[{0, Small}]]}],
+               TraditionalForm], {0., 0.}, Automatic, Scaled[
+              9.75]], CompressedData["
+1:eJxTTMoPSmVmYGAQBWJGIGZiQADx429u6ksdtJ81EwRW2ptd2Gj/8dcBKH+n
+PWNd7vtHSw7YG4PBYXuunRYessow+ZP2z32sn3b932cPMe2CfUFEzvZp7Xuh
+6i/bpwh/erzh7W77NDC4Zi8uaJK+w24XVP9NexGD0rlBrTvsz54BgTv2l9n9
+lExPbYOa98B+kdLhxBKRrVD1D+09zh+pvJC5GWr+Y3sm1ZR/f85thOp/Yp/C
+OevXQ/cNUPue2ZufSGNYvX4t1LwX9plFf+RmM6+GmvfS/kl/5kKRiSug5r22
+Z0zaXlgYuwxq3hv7N3Nqr0nnLYGa986+jfWGzo4Ti6DmfbB/w+lZ61K80B4A
+yNmYUg==
+             "]]},
+           Annotation[#, "Charting`Private`Tag#2"]& ], 
+          TagBox[
+           {RGBColor[0.1, 0.7, 0.3], PointSize[0.011000000000000001`], 
+            AbsoluteThickness[2], Opacity[1], Dashing[{Small, Small}], 
+            GeometricTransformationBox[InsetBox[
+              FormBox[
+               StyleBox[
+                GraphicsBox[{
+                  {GrayLevel[1], 
+                   PolygonBox[{
+                    Offset[{0, 3.75}], Offset[{3.75, 0}], Offset[{0, -3.75}], 
+                    Offset[{-3.75, 0}]}]}, 
+                  {AbsoluteThickness[1.5], Dashing[{}], 
+                   LineBox[{
+                    Offset[{0, 3.75}], Offset[{3.75, 0}], Offset[{0, -3.75}], 
+                    Offset[{-3.75, 0}], Offset[{0, 3.75}]}]}}],
+                StripOnInput->False,
+                GraphicsBoxOptions->{DefaultBaseStyle->Directive[
+                  PointSize[0.011000000000000001`], 
+                  AbsoluteThickness[2], 
+                  RGBColor[0.1, 0.7, 0.3], 
+                  Opacity[1], 
+                  Dashing[{Small, Small}]]}],
+               TraditionalForm], {0., 0.}, Automatic, Scaled[
+              9.75]], CompressedData["
+1:eJxTTMoPSmVmYGAQBWJGIGZiQADR429u6ksdtJ81EwRW2j89M4/76NkDUP5O
++1ObvyVvZjpgbwwGh+1Ps9yyf7JzL1T+pP0uBq0f1V922UNMu2BvcklRPfPx
+dqj6y/aGfU0nnFdusU8Dg2v2Oh5h0lnxG6H6b9onHVJedcJgjf3ZMyBwx17+
+xqTt5w8vhZr3wH7DZ86qLsn5UPUP7RW+rfwWazEZav5j+4buTdf4/9VD9T+x
+V1DUu3j5ZPJ+iH3P7N+0FLbetujYDzHvhb2BwM7nBtem7IeY99KeQ1TNe8nk
+Ofsh5r22b3hnetJj4cL9EPPe2Osc65s6MWMJ1Lx39lXTpE5cmLYMat4He767
+dxaLKa/YDwCIZp6D
+             "]]},
+           Annotation[#, "Charting`Private`Tag#3"]& ], 
+          TagBox[
+           {RGBColor[1, 0.5, 0], PointSize[0.011000000000000001`], 
+            AbsoluteThickness[2], Opacity[1], 
+            Dashing[{0, Small, Small, Small}], 
+            GeometricTransformationBox[InsetBox[
+              FormBox[
+               StyleBox[
+                GraphicsBox[{
+                  {GrayLevel[1], 
+                   PolygonBox[{
+                    Offset[{-2.75, -2.75}], Offset[{2.75, -2.75}], 
+                    Offset[{2.75, 2.75}], Offset[{-2.75, 2.75}], 
+                    Offset[{-2.75, -2.75}]}]}, 
+                  {AbsoluteThickness[1.5], Dashing[{}], 
+                   LineBox[{
+                    Offset[{-2.75, -2.75}], Offset[{2.75, -2.75}], 
+                    Offset[{2.75, 2.75}], Offset[{-2.75, 2.75}], 
+                    Offset[{-2.75, -2.75}]}]}}],
+                StripOnInput->False,
+                GraphicsBoxOptions->{DefaultBaseStyle->Directive[
+                  PointSize[0.011000000000000001`], 
+                  AbsoluteThickness[2], 
+                  RGBColor[1, 0.5, 0], 
+                  Opacity[1], 
+                  Dashing[{0, Small, Small, Small}]]}],
+               TraditionalForm], {0., 0.}, Automatic, Scaled[
+              9.75]], CompressedData["
+1:eJxTTMoPSmVmYGAQBWJGIGZiQACp429u6ksdtJ81EwRW2ksaqG96d2Y/lL/T
+Pv3B5kZ+4V32xmBw2L7k6e0XEw9sgsqftJcRm8H+/tNSe4hpF+zvcO2YGRHR
+A1V/2d5ju2uqSmb7/jQwuGZfMEN/vvj9+fsh+m/aX0g/Lm/Tu2z/2TMgcMf+
+hoFGZW3uyv0Q8x7YG3x68W3irBVQ9Q/tZW62JzXGLdkPMf+xvQJTyvEH0bOg
++p/YNyzUtrgwowZq3zP7hj/ntvf190Pd98L+wFKNdaKblkDd/9L+ypz1iwSM
+NkLd+9qe4+Axq3S/HfYQ897Yxxhu3Rnavd8eYt47e6WdBgvfZRyGmvfBvujN
+2SW/uY7bAwAsZJ41
+             "]]},
+           Annotation[#, "Charting`Private`Tag#4"]& ]}},
+        {"WolframDynamicHighlight", <|
+         "Label" -> {"XYLabel"}, "Ball" -> {"IndicatedBall"}|>}], 
+       StyleBox[
+        DynamicBox[(Charting`HighlightActionBox["DynamicHighlight", {}, 
+          Slot["HighlightElements"], 
+          Slot["LayoutOptions"], 
+          Slot["Meta"], 
+          Charting`HighlightActionFunction["DynamicHighlight", {{{}, {}, 
+             Annotation[{
+               Hue[0.67, 0.6, 0.6], 
+               Directive[
+                PointSize[0.011000000000000001`], 
+                AbsoluteThickness[2], 
+                RGBColor[0.9, 0.2, 0.2], 
+                Opacity[0.6], 
+                Dashing[0.01]], 
+               Line[CompressedData["
+1:eJxTTMoPSmViYGAQBWIQDQPix9/c1Jc6aD9rJgistJ8UoHBNlBPG32nPteuD
+dcKNA/bGYHDYXq/pyZc33Qeg8iftpbiWB9eoH7CHmHbB/trUKkvX2P1Q9Zft
+pU4u6unw3GefBgbX7M9lLXltIrUXqv+mvfyKbKGaq7vtz54BgTv2r4T+SRQ0
+7oKa98C+sFN5qa7KTqj6h/b8nNf+8B7ZDjX/sX15X53d/fRtUP1P7OcoTTFX
+EN8Kte+ZPedsbg2bW5uh5r2wN66/l3Fw1yaoeS/te7Zkb+g5vBFq3mv7mtZ1
+Xx8ybISa98Ze902LQU7DBqh57+ynBipelwvcADXvg/3E5TPsvzdtsAcAXwiW
+sA==
+                "]]}, "Charting`Private`Tag#1"], 
+             Annotation[{
+               Hue[0.9060679774997897, 0.6, 0.6], 
+               Directive[
+                PointSize[0.011000000000000001`], 
+                AbsoluteThickness[2], 
+                RGBColor[0.2, 0.4, 0.9], 
+                Opacity[1], 
+                Dashing[{0, Small}]], 
+               Line[CompressedData["
+1:eJxTTMoPSmViYGAQBWIQDQPix9/c1Jc6aD9rJgistDe7sNH+468DUP5Oe8a6
+3PePlhywNwaDw/ZcOy08ZJVh8iftn/tYP+36v88eYtoF+4KInO3T2vdC1V+2
+TxH+9HjD2932aWBwzV5c0CR9h90uqP6b9iIGpXODWnfYnz0DAnfsL7P7KZme
+2gY174H9IqXDiSUiW6HqH9p7nD9SeSFzM9T8x/ZMqin//pzbCNX/xD6Fc9av
+h+4boPY9szc/kcawev1aqHkv7DOL/sjNZl4NNe+l/ZP+zIUiE1dAzXttz5i0
+vbAwdhnUvDf2b+bUXpPOWwI17519G+sNnR0nFkHN+2D/htOz1qV4oT0Avx2Y
+UA==
+                "]]}, "Charting`Private`Tag#2"], 
+             Annotation[{
+               Hue[0.1421359549995791, 0.6, 0.6], 
+               Directive[
+                PointSize[0.011000000000000001`], 
+                AbsoluteThickness[2], 
+                RGBColor[0.1, 0.7, 0.3], 
+                Opacity[1], 
+                Dashing[{Small, Small}]], 
+               Line[CompressedData["
+1:eJxTTMoPSmViYGAQBWIQDQOix9/c1Jc6aD9rJgistH96Zh730bMHoPyd9qc2
+f0vezHTA3hgMDtufZrll/2TnXqj8SftdDFo/qr/ssoeYdsHe5JKieubj7VD1
+l+0N+5pOOK/cYp8GBtfsdTzCpLPiN0L137RPOqS86oTBGvuzZ0Dgjr38jUnb
+zx9eCjXvgf2Gz5xVXZLzoeof2it8W/kt1mIy1PzH9g3dm67x/6uH6n9ir6Co
+d/HyyeT9EPue2b9pKWy9bdGxH2LeC3sDgZ3PDa5N2Q8x76U9h6ia95LJc/ZD
+zHtt3/DO9KTHwoX7Iea9sdc51jd1YsYSqHnv7KumSZ24MG0Z1LwP9nx37ywW
+U16xHwB+qp6B
+                "]]}, "Charting`Private`Tag#3"], 
+             Annotation[{
+               Hue[0.37820393249936934`, 0.6, 0.6], 
+               Directive[
+                PointSize[0.011000000000000001`], 
+                AbsoluteThickness[2], 
+                RGBColor[1, 0.5, 0], 
+                Opacity[1], 
+                Dashing[{0, Small, Small, Small}]], 
+               Line[CompressedData["
+1:eJxTTMoPSmViYGAQBWIQDQNSx9/c1Jc6aD9rJgistJc0UN/07sx+KH+nffqD
+zY38wrvsjcHgsH3J09svJh7YBJU/aS8jNoP9/ael9hDTLtjf4doxMyKiB6r+
+sr3HdtdUlcz2/WlgcM2+YIb+fPH78/dD9N+0v5B+XN6md9n+s2dA4I79DQON
+ytrclfsh5j2wN/j04tvEWSug6h/ay9xsT2qMW7IfYv5jewWmlOMPomdB9T+x
+b1iobXFhRg3Uvmf2DX/Obe/r74e674X9gaUa60Q3LYG6/6X9lTnrFwkYbYS6
+97U9x8FjVul+O+wh5r2xjzHcujO0e789xLx39ko7DRa+yzgMNe+DfdGbs0t+
+cx23BwAiqJ4z
+                "]]}, "Charting`Private`Tag#4"]}, {
+             Annotation[{
+               Directive[
+                PointSize[0.011000000000000001`], 
+                AbsoluteThickness[2], 
+                RGBColor[0.9, 0.2, 0.2], 
+                Opacity[0.6], 
+                Dashing[0.01]], 
+               GeometricTransformation[
+                Inset[
+                 Style[
+                  Graphics[{{
+                    GrayLevel[1], 
+                    Disk[{0, 0}, 
+                    Offset[{3, 3}]]}, 
+                    AbsoluteThickness[1.5], 
+                    Dashing[{}], 
+                    Circle[{0, 0}, 
+                    Offset[{3, 3}]]}], 
+                  GraphicsBoxOptions -> {DefaultBaseStyle -> Directive[
+                    PointSize[0.011000000000000001`], 
+                    AbsoluteThickness[2], 
+                    RGBColor[0.9, 0.2, 0.2], 
+                    Opacity[0.6], 
+                    Dashing[0.01]]}], {0., 0.}, Automatic, 
+                 Scaled[9.75]], CompressedData["
+1:eJxTTMoPSmVmYGAQBWJGIGZiQADx429u6ksdtJ81EwRW2k8KULgmygnj77Tn
+2vXBOuHGAXtjMDhsr9f05Mub7gNQ+ZP2UlzLg2vUD9hDTLtgf21qlaVr7H6o
++sv2UicX9XR47rNPA4Nr9ueylrw2kdoL1X/TXn5FtlDN1d32Z8+AwB37V0L/
+JAoad0HNe2Bf2Km8VFdlJ1T9Q3t+zmt/eI9sh5r/2L68r87ufvo2qP4n9nOU
+ppgriG+F2vfMnnM2t4bNrc1Q817YG9ffyzi4axPUvJf2PVuyN/Qc3gg177V9
+Teu6rw8ZNkLNe2Ov+6bFIKdhA9S8d/ZTAxWvywVugJr3wX7i8hn235s22AMA
+aMSWsg==
+                "]]}, "Charting`Private`Tag#1"], 
+             Annotation[{
+               Directive[
+                PointSize[0.011000000000000001`], 
+                AbsoluteThickness[2], 
+                RGBColor[0.2, 0.4, 0.9], 
+                Opacity[1], 
+                Dashing[{0, Small}]], 
+               GeometricTransformation[
+                Inset[
+                 Style[
+                  Graphics[{{
+                    GrayLevel[1], 
+                    Polygon[{
+                    Offset[{0, 4}], 
+                    Offset[{(-2) 3^Rational[1, 2], -2}], 
+                    Offset[{2 3^Rational[1, 2], -2}]}]}, 
+                    AbsoluteThickness[1.5], 
+                    Dashing[{}], 
+                    JoinedCurve[
+                    Line[{
+                    Offset[{0, 4}], 
+                    Offset[{(-2) 3^Rational[1, 2], -2}], 
+                    Offset[{2 3^Rational[1, 2], -2}], 
+                    Offset[{0, 4}]}], CurveClosed -> True]}], 
+                  GraphicsBoxOptions -> {DefaultBaseStyle -> Directive[
+                    PointSize[0.011000000000000001`], 
+                    AbsoluteThickness[2], 
+                    RGBColor[0.2, 0.4, 0.9], 
+                    Opacity[1], 
+                    Dashing[{0, Small}]]}], {0., 0.}, Automatic, 
+                 Scaled[9.75]], CompressedData["
+1:eJxTTMoPSmVmYGAQBWJGIGZiQADx429u6ksdtJ81EwRW2ptd2Gj/8dcBKH+n
+PWNd7vtHSw7YG4PBYXuunRYessow+ZP2z32sn3b932cPMe2CfUFEzvZp7Xuh
+6i/bpwh/erzh7W77NDC4Zi8uaJK+w24XVP9NexGD0rlBrTvsz54BgTv2l9n9
+lExPbYOa98B+kdLhxBKRrVD1D+09zh+pvJC5GWr+Y3sm1ZR/f85thOp/Yp/C
+OevXQ/cNUPue2ZufSGNYvX4t1LwX9plFf+RmM6+GmvfS/kl/5kKRiSug5r22
+Z0zaXlgYuwxq3hv7N3Nqr0nnLYGa986+jfWGzo4Ti6DmfbB/w+lZ61K80B4A
+yNmYUg==
+                "]]}, "Charting`Private`Tag#2"], 
+             Annotation[{
+               Directive[
+                PointSize[0.011000000000000001`], 
+                AbsoluteThickness[2], 
+                RGBColor[0.1, 0.7, 0.3], 
+                Opacity[1], 
+                Dashing[{Small, Small}]], 
+               GeometricTransformation[
+                Inset[
+                 Style[
+                  Graphics[{{
+                    GrayLevel[1], 
+                    Polygon[{
+                    Offset[{0, 3.75}], 
+                    Offset[{3.75, 0}], 
+                    Offset[{0, -3.75}], 
+                    Offset[{-3.75, 0}]}]}, 
+                    AbsoluteThickness[1.5], 
+                    Dashing[{}], 
+                    Line[{
+                    Offset[{0, 3.75}], 
+                    Offset[{3.75, 0}], 
+                    Offset[{0, -3.75}], 
+                    Offset[{-3.75, 0}], 
+                    Offset[{0, 3.75}]}]}], 
+                  GraphicsBoxOptions -> {DefaultBaseStyle -> Directive[
+                    PointSize[0.011000000000000001`], 
+                    AbsoluteThickness[2], 
+                    RGBColor[0.1, 0.7, 0.3], 
+                    Opacity[1], 
+                    Dashing[{Small, Small}]]}], {0., 0.}, Automatic, 
+                 Scaled[9.75]], CompressedData["
+1:eJxTTMoPSmVmYGAQBWJGIGZiQADR429u6ksdtJ81EwRW2j89M4/76NkDUP5O
++1ObvyVvZjpgbwwGh+1Ps9yyf7JzL1T+pP0uBq0f1V922UNMu2BvcklRPfPx
+dqj6y/aGfU0nnFdusU8Dg2v2Oh5h0lnxG6H6b9onHVJedcJgjf3ZMyBwx17+
+xqTt5w8vhZr3wH7DZ86qLsn5UPUP7RW+rfwWazEZav5j+4buTdf4/9VD9T+x
+V1DUu3j5ZPJ+iH3P7N+0FLbetujYDzHvhb2BwM7nBtem7IeY99KeQ1TNe8nk
+Ofsh5r22b3hnetJj4cL9EPPe2Osc65s6MWMJ1Lx39lXTpE5cmLYMat4He767
+dxaLKa/YDwCIZp6D
+                "]]}, "Charting`Private`Tag#3"], 
+             Annotation[{
+               Directive[
+                PointSize[0.011000000000000001`], 
+                AbsoluteThickness[2], 
+                RGBColor[1, 0.5, 0], 
+                Opacity[1], 
+                Dashing[{0, Small, Small, Small}]], 
+               GeometricTransformation[
+                Inset[
+                 Style[
+                  Graphics[{{
+                    GrayLevel[1], 
+                    Polygon[{
+                    Offset[{-2.75, -2.75}], 
+                    Offset[{2.75, -2.75}], 
+                    Offset[{2.75, 2.75}], 
+                    Offset[{-2.75, 2.75}], 
+                    Offset[{-2.75, -2.75}]}]}, 
+                    AbsoluteThickness[1.5], 
+                    Dashing[{}], 
+                    Line[{
+                    Offset[{-2.75, -2.75}], 
+                    Offset[{2.75, -2.75}], 
+                    Offset[{2.75, 2.75}], 
+                    Offset[{-2.75, 2.75}], 
+                    Offset[{-2.75, -2.75}]}]}], 
+                  GraphicsBoxOptions -> {DefaultBaseStyle -> Directive[
+                    PointSize[0.011000000000000001`], 
+                    AbsoluteThickness[2], 
+                    RGBColor[1, 0.5, 0], 
+                    Opacity[1], 
+                    Dashing[{0, Small, Small, Small}]]}], {0., 0.}, Automatic, 
+                 Scaled[9.75]], CompressedData["
+1:eJxTTMoPSmVmYGAQBWJGIGZiQACp429u6ksdtJ81EwRW2ksaqG96d2Y/lL/T
+Pv3B5kZ+4V32xmBw2L7k6e0XEw9sgsqftJcRm8H+/tNSe4hpF+zvcO2YGRHR
+A1V/2d5ju2uqSmb7/jQwuGZfMEN/vvj9+fsh+m/aX0g/Lm/Tu2z/2TMgcMf+
+hoFGZW3uyv0Q8x7YG3x68W3irBVQ9Q/tZW62JzXGLdkPMf+xvQJTyvEH0bOg
++p/YNyzUtrgwowZq3zP7hj/ntvf190Pd98L+wFKNdaKblkDd/9L+ypz1iwSM
+NkLd+9qe4+Axq3S/HfYQ897Yxxhu3Rnavd8eYt47e6WdBgvfZRyGmvfBvujN
+2SW/uY7bAwAsZJ41
+                "]]}, "Charting`Private`Tag#4"]}}, <|
+           "HighlightElements" -> <|
+             "Label" -> {"XYLabel"}, "Ball" -> {"IndicatedBall"}|>, 
+            "LayoutOptions" -> <|
+             "PanelPlotLayout" -> <||>, "PlotRange" -> {{0, 1.}, {-0.1, 0.5}},
+               "Frame" -> {{True, True}, {True, True}}, 
+              "AxesOrigin" -> {0, 0}, "ImageSize" -> {600, 370.8}, 
+              "Axes" -> {True, True}, 
+              "LabelStyle" -> {
+               FontFamily -> "Times New Roman", FontSize -> 15, 
+                GrayLevel[0], FontWeight -> Bold}, "AspectRatio" -> 0.618, 
+              "DefaultStyle" -> {
+                Directive[
+                 PointSize[0.011000000000000001`], 
+                 AbsoluteThickness[2], 
+                 RGBColor[1, 0.5, 0], 
+                 Opacity[1], 
+                 Dashing[{0, Small, Small, Small}]], 
+                Directive[
+                 PointSize[0.011000000000000001`], 
+                 AbsoluteThickness[2], 
+                 RGBColor[0.1, 0.7, 0.3], 
+                 Opacity[1], 
+                 Dashing[{Small, Small}]], 
+                Directive[
+                 PointSize[0.011000000000000001`], 
+                 AbsoluteThickness[2], 
+                 RGBColor[0.2, 0.4, 0.9], 
+                 Opacity[1], 
+                 Dashing[{0, Small}]], 
+                Directive[
+                 PointSize[0.011000000000000001`], 
+                 AbsoluteThickness[2], 
+                 RGBColor[0.9, 0.2, 0.2], 
+                 Opacity[0.6], 
+                 Dashing[0.01]]}, 
+              "HighlightLabelingFunctions" -> <|
+               "CoordinatesToolOptions" -> ({
+                  (Identity[#]& )[
+                   Part[#, 1]], 
+                  (Identity[#]& )[
+                   Part[#, 2]]}& ), 
+                "ScalingFunctions" -> {{Identity, Identity}, {
+                  Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> 
+              False|>, 
+            "Meta" -> <|
+             "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, 
+              "Function" -> ListPlot, "GroupHighlight" -> False|>|>]]& )[<|
+          "HighlightElements" -> <|
+            "Label" -> {"XYLabel"}, "Ball" -> {"IndicatedBall"}|>, 
+           "LayoutOptions" -> <|
+            "PanelPlotLayout" -> <||>, "PlotRange" -> {{0, 1.}, {-0.1, 0.5}}, 
+             "Frame" -> {{True, True}, {True, True}}, "AxesOrigin" -> {0, 0}, 
+             "ImageSize" -> {600, 370.8}, "Axes" -> {True, True}, 
+             "LabelStyle" -> {FontFamily -> "Times New Roman", FontSize -> 15, 
+               GrayLevel[0], FontWeight -> Bold}, "AspectRatio" -> 0.618, 
+             "DefaultStyle" -> {
+               Directive[
+                PointSize[0.011000000000000001`], 
+                AbsoluteThickness[2], 
+                RGBColor[1, 0.5, 0], 
+                Opacity[1], 
+                Dashing[{0, Small, Small, Small}]], 
+               Directive[
+                PointSize[0.011000000000000001`], 
+                AbsoluteThickness[2], 
+                RGBColor[0.1, 0.7, 0.3], 
+                Opacity[1], 
+                Dashing[{Small, Small}]], 
+               Directive[
+                PointSize[0.011000000000000001`], 
+                AbsoluteThickness[2], 
+                RGBColor[0.2, 0.4, 0.9], 
+                Opacity[1], 
+                Dashing[{0, Small}]], 
+               Directive[
+                PointSize[0.011000000000000001`], 
+                AbsoluteThickness[2], 
+                RGBColor[0.9, 0.2, 0.2], 
+                Opacity[0.6], 
+                Dashing[0.01]]}, 
+             "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+                 (Identity[#]& )[
+                  Part[#, 1]], 
+                 (Identity[#]& )[
+                  Part[#, 2]]}& ), 
+               "ScalingFunctions" -> {{Identity, Identity}, {
+                 Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> 
+             False|>, 
+           "Meta" -> <|
+            "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, 
+             "Function" -> ListPlot, "GroupHighlight" -> False|>|>],
+         ImageSizeCache->{{4.503599627370496*^15, -4.503599627370496*^15}, {
+          4.503599627370496*^15, -4.503599627370496*^15}}],
+        Selectable->False]},
+      Annotation[{{{}, {}, 
+         Annotation[{
+           Hue[0.67, 0.6, 0.6], 
+           Directive[
+            PointSize[0.011000000000000001`], 
+            AbsoluteThickness[2], 
+            RGBColor[0.9, 0.2, 0.2], 
+            Opacity[0.6], 
+            Dashing[0.01]], 
+           Line[CompressedData["
+1:eJxTTMoPSmViYGAQBWIQDQPix9/c1Jc6aD9rJgistJ8UoHBNlBPG32nPteuD
+dcKNA/bGYHDYXq/pyZc33Qeg8iftpbiWB9eoH7CHmHbB/trUKkvX2P1Q9Zft
+pU4u6unw3GefBgbX7M9lLXltIrUXqv+mvfyKbKGaq7vtz54BgTv2r4T+SRQ0
+7oKa98C+sFN5qa7KTqj6h/b8nNf+8B7ZDjX/sX15X53d/fRtUP1P7OcoTTFX
+EN8Kte+ZPedsbg2bW5uh5r2wN66/l3Fw1yaoeS/te7Zkb+g5vBFq3mv7mtZ1
+Xx8ybISa98Ze902LQU7DBqh57+ynBipelwvcADXvg/3E5TPsvzdtsAcAXwiW
+sA==
+            "]]}, "Charting`Private`Tag#1"], 
+         Annotation[{
+           Hue[0.9060679774997897, 0.6, 0.6], 
+           Directive[
+            PointSize[0.011000000000000001`], 
+            AbsoluteThickness[2], 
+            RGBColor[0.2, 0.4, 0.9], 
+            Opacity[1], 
+            Dashing[{0, Small}]], 
+           Line[CompressedData["
+1:eJxTTMoPSmViYGAQBWIQDQPix9/c1Jc6aD9rJgistDe7sNH+468DUP5Oe8a6
+3PePlhywNwaDw/ZcOy08ZJVh8iftn/tYP+36v88eYtoF+4KInO3T2vdC1V+2
+TxH+9HjD2932aWBwzV5c0CR9h90uqP6b9iIGpXODWnfYnz0DAnfsL7P7KZme
+2gY174H9IqXDiSUiW6HqH9p7nD9SeSFzM9T8x/ZMqin//pzbCNX/xD6Fc9av
+h+4boPY9szc/kcawev1aqHkv7DOL/sjNZl4NNe+l/ZP+zIUiE1dAzXttz5i0
+vbAwdhnUvDf2b+bUXpPOWwI17519G+sNnR0nFkHN+2D/htOz1qV4oT0Avx2Y
+UA==
+            "]]}, "Charting`Private`Tag#2"], 
+         Annotation[{
+           Hue[0.1421359549995791, 0.6, 0.6], 
+           Directive[
+            PointSize[0.011000000000000001`], 
+            AbsoluteThickness[2], 
+            RGBColor[0.1, 0.7, 0.3], 
+            Opacity[1], 
+            Dashing[{Small, Small}]], 
+           Line[CompressedData["
+1:eJxTTMoPSmViYGAQBWIQDQOix9/c1Jc6aD9rJgistH96Zh730bMHoPyd9qc2
+f0vezHTA3hgMDtufZrll/2TnXqj8SftdDFo/qr/ssoeYdsHe5JKieubj7VD1
+l+0N+5pOOK/cYp8GBtfsdTzCpLPiN0L137RPOqS86oTBGvuzZ0Dgjr38jUnb
+zx9eCjXvgf2Gz5xVXZLzoeof2it8W/kt1mIy1PzH9g3dm67x/6uH6n9ir6Co
+d/HyyeT9EPue2b9pKWy9bdGxH2LeC3sDgZ3PDa5N2Q8x76U9h6ia95LJc/ZD
+zHtt3/DO9KTHwoX7Iea9sdc51jd1YsYSqHnv7KumSZ24MG0Z1LwP9nx37ywW
+U16xHwB+qp6B
+            "]]}, "Charting`Private`Tag#3"], 
+         Annotation[{
+           Hue[0.37820393249936934`, 0.6, 0.6], 
+           Directive[
+            PointSize[0.011000000000000001`], 
+            AbsoluteThickness[2], 
+            RGBColor[1, 0.5, 0], 
+            Opacity[1], 
+            Dashing[{0, Small, Small, Small}]], 
+           Line[CompressedData["
+1:eJxTTMoPSmViYGAQBWIQDQNSx9/c1Jc6aD9rJgistJc0UN/07sx+KH+nffqD
+zY38wrvsjcHgsH3J09svJh7YBJU/aS8jNoP9/ael9hDTLtjf4doxMyKiB6r+
+sr3HdtdUlcz2/WlgcM2+YIb+fPH78/dD9N+0v5B+XN6md9n+s2dA4I79DQON
+ytrclfsh5j2wN/j04tvEWSug6h/ay9xsT2qMW7IfYv5jewWmlOMPomdB9T+x
+b1iobXFhRg3Uvmf2DX/Obe/r74e674X9gaUa60Q3LYG6/6X9lTnrFwkYbYS6
+97U9x8FjVul+O+wh5r2xjzHcujO0e789xLx39ko7DRa+yzgMNe+DfdGbs0t+
+cx23BwAiqJ4z
+            "]]}, "Charting`Private`Tag#4"]}, {
+         Annotation[{
+           Directive[
+            PointSize[0.011000000000000001`], 
+            AbsoluteThickness[2], 
+            RGBColor[0.9, 0.2, 0.2], 
+            Opacity[0.6], 
+            Dashing[0.01]], 
+           GeometricTransformation[
+            Inset[
+             Style[
+              Graphics[{{
+                 GrayLevel[1], 
+                 Disk[{0, 0}, 
+                  Offset[{3, 3}]]}, 
+                AbsoluteThickness[1.5], 
+                Dashing[{}], 
+                Circle[{0, 0}, 
+                 Offset[{3, 3}]]}], 
+              GraphicsBoxOptions -> {DefaultBaseStyle -> Directive[
+                  PointSize[0.011000000000000001`], 
+                  AbsoluteThickness[2], 
+                  RGBColor[0.9, 0.2, 0.2], 
+                  Opacity[0.6], 
+                  Dashing[0.01]]}], {0., 0.}, Automatic, 
+             Scaled[9.75]], CompressedData["
+1:eJxTTMoPSmVmYGAQBWJGIGZiQADx429u6ksdtJ81EwRW2k8KULgmygnj77Tn
+2vXBOuHGAXtjMDhsr9f05Mub7gNQ+ZP2UlzLg2vUD9hDTLtgf21qlaVr7H6o
++sv2UicX9XR47rNPA4Nr9ueylrw2kdoL1X/TXn5FtlDN1d32Z8+AwB37V0L/
+JAoad0HNe2Bf2Km8VFdlJ1T9Q3t+zmt/eI9sh5r/2L68r87ufvo2qP4n9nOU
+ppgriG+F2vfMnnM2t4bNrc1Q817YG9ffyzi4axPUvJf2PVuyN/Qc3gg177V9
+Teu6rw8ZNkLNe2Ov+6bFIKdhA9S8d/ZTAxWvywVugJr3wX7i8hn235s22AMA
+aMSWsg==
+            "]]}, "Charting`Private`Tag#1"], 
+         Annotation[{
+           Directive[
+            PointSize[0.011000000000000001`], 
+            AbsoluteThickness[2], 
+            RGBColor[0.2, 0.4, 0.9], 
+            Opacity[1], 
+            Dashing[{0, Small}]], 
+           GeometricTransformation[
+            Inset[
+             Style[
+              Graphics[{{
+                 GrayLevel[1], 
+                 Polygon[{
+                   Offset[{0, 4}], 
+                   Offset[{(-2) 3^Rational[1, 2], -2}], 
+                   Offset[{2 3^Rational[1, 2], -2}]}]}, 
+                AbsoluteThickness[1.5], 
+                Dashing[{}], 
+                JoinedCurve[
+                 Line[{
+                   Offset[{0, 4}], 
+                   Offset[{(-2) 3^Rational[1, 2], -2}], 
+                   Offset[{2 3^Rational[1, 2], -2}], 
+                   Offset[{0, 4}]}], CurveClosed -> True]}], 
+              GraphicsBoxOptions -> {DefaultBaseStyle -> Directive[
+                  PointSize[0.011000000000000001`], 
+                  AbsoluteThickness[2], 
+                  RGBColor[0.2, 0.4, 0.9], 
+                  Opacity[1], 
+                  Dashing[{0, Small}]]}], {0., 0.}, Automatic, 
+             Scaled[9.75]], CompressedData["
+1:eJxTTMoPSmVmYGAQBWJGIGZiQADx429u6ksdtJ81EwRW2ptd2Gj/8dcBKH+n
+PWNd7vtHSw7YG4PBYXuunRYessow+ZP2z32sn3b932cPMe2CfUFEzvZp7Xuh
+6i/bpwh/erzh7W77NDC4Zi8uaJK+w24XVP9NexGD0rlBrTvsz54BgTv2l9n9
+lExPbYOa98B+kdLhxBKRrVD1D+09zh+pvJC5GWr+Y3sm1ZR/f85thOp/Yp/C
+OevXQ/cNUPue2ZufSGNYvX4t1LwX9plFf+RmM6+GmvfS/kl/5kKRiSug5r22
+Z0zaXlgYuwxq3hv7N3Nqr0nnLYGa986+jfWGzo4Ti6DmfbB/w+lZ61K80B4A
+yNmYUg==
+            "]]}, "Charting`Private`Tag#2"], 
+         Annotation[{
+           Directive[
+            PointSize[0.011000000000000001`], 
+            AbsoluteThickness[2], 
+            RGBColor[0.1, 0.7, 0.3], 
+            Opacity[1], 
+            Dashing[{Small, Small}]], 
+           GeometricTransformation[
+            Inset[
+             Style[
+              Graphics[{{
+                 GrayLevel[1], 
+                 Polygon[{
+                   Offset[{0, 3.75}], 
+                   Offset[{3.75, 0}], 
+                   Offset[{0, -3.75}], 
+                   Offset[{-3.75, 0}]}]}, 
+                AbsoluteThickness[1.5], 
+                Dashing[{}], 
+                Line[{
+                  Offset[{0, 3.75}], 
+                  Offset[{3.75, 0}], 
+                  Offset[{0, -3.75}], 
+                  Offset[{-3.75, 0}], 
+                  Offset[{0, 3.75}]}]}], 
+              GraphicsBoxOptions -> {DefaultBaseStyle -> Directive[
+                  PointSize[0.011000000000000001`], 
+                  AbsoluteThickness[2], 
+                  RGBColor[0.1, 0.7, 0.3], 
+                  Opacity[1], 
+                  Dashing[{Small, Small}]]}], {0., 0.}, Automatic, 
+             Scaled[9.75]], CompressedData["
+1:eJxTTMoPSmVmYGAQBWJGIGZiQADR429u6ksdtJ81EwRW2j89M4/76NkDUP5O
++1ObvyVvZjpgbwwGh+1Ps9yyf7JzL1T+pP0uBq0f1V922UNMu2BvcklRPfPx
+dqj6y/aGfU0nnFdusU8Dg2v2Oh5h0lnxG6H6b9onHVJedcJgjf3ZMyBwx17+
+xqTt5w8vhZr3wH7DZ86qLsn5UPUP7RW+rfwWazEZav5j+4buTdf4/9VD9T+x
+V1DUu3j5ZPJ+iH3P7N+0FLbetujYDzHvhb2BwM7nBtem7IeY99KeQ1TNe8nk
+Ofsh5r22b3hnetJj4cL9EPPe2Osc65s6MWMJ1Lx39lXTpE5cmLYMat4He767
+dxaLKa/YDwCIZp6D
+            "]]}, "Charting`Private`Tag#3"], 
+         Annotation[{
+           Directive[
+            PointSize[0.011000000000000001`], 
+            AbsoluteThickness[2], 
+            RGBColor[1, 0.5, 0], 
+            Opacity[1], 
+            Dashing[{0, Small, Small, Small}]], 
+           GeometricTransformation[
+            Inset[
+             Style[
+              Graphics[{{
+                 GrayLevel[1], 
+                 Polygon[{
+                   Offset[{-2.75, -2.75}], 
+                   Offset[{2.75, -2.75}], 
+                   Offset[{2.75, 2.75}], 
+                   Offset[{-2.75, 2.75}], 
+                   Offset[{-2.75, -2.75}]}]}, 
+                AbsoluteThickness[1.5], 
+                Dashing[{}], 
+                Line[{
+                  Offset[{-2.75, -2.75}], 
+                  Offset[{2.75, -2.75}], 
+                  Offset[{2.75, 2.75}], 
+                  Offset[{-2.75, 2.75}], 
+                  Offset[{-2.75, -2.75}]}]}], 
+              GraphicsBoxOptions -> {DefaultBaseStyle -> Directive[
+                  PointSize[0.011000000000000001`], 
+                  AbsoluteThickness[2], 
+                  RGBColor[1, 0.5, 0], 
+                  Opacity[1], 
+                  Dashing[{0, Small, Small, Small}]]}], {0., 0.}, Automatic, 
+             Scaled[9.75]], CompressedData["
+1:eJxTTMoPSmVmYGAQBWJGIGZiQACp429u6ksdtJ81EwRW2ksaqG96d2Y/lL/T
+Pv3B5kZ+4V32xmBw2L7k6e0XEw9sgsqftJcRm8H+/tNSe4hpF+zvcO2YGRHR
+A1V/2d5ju2uqSmb7/jQwuGZfMEN/vvj9+fsh+m/aX0g/Lm/Tu2z/2TMgcMf+
+hoFGZW3uyv0Q8x7YG3x68W3irBVQ9Q/tZW62JzXGLdkPMf+xvQJTyvEH0bOg
++p/YNyzUtrgwowZq3zP7hj/ntvf190Pd98L+wFKNdaKblkDd/9L+ypz1iwSM
+NkLd+9qe4+Axq3S/HfYQ897Yxxhu3Rnavd8eYt47e6WdBgvfZRyGmvfBvujN
+2SW/uY7bAwAsZJ41
+            "]]}, "Charting`Private`Tag#4"]}}, <|
+       "HighlightElements" -> <|
+         "Label" -> {"XYLabel"}, "Ball" -> {"IndicatedBall"}|>, 
+        "LayoutOptions" -> <|
+         "PanelPlotLayout" -> <||>, "PlotRange" -> {{0, 1.}, {-0.1, 0.5}}, 
+          "Frame" -> {{True, True}, {True, True}}, "AxesOrigin" -> {0, 0}, 
+          "ImageSize" -> {600, 370.8}, "Axes" -> {True, True}, 
+          "LabelStyle" -> {FontFamily -> "Times New Roman", FontSize -> 15, 
+            GrayLevel[0], FontWeight -> Bold}, "AspectRatio" -> 0.618, 
+          "DefaultStyle" -> {
+            Directive[
+             PointSize[0.011000000000000001`], 
+             AbsoluteThickness[2], 
+             RGBColor[1, 0.5, 0], 
+             Opacity[1], 
+             Dashing[{0, Small, Small, Small}]], 
+            Directive[
+             PointSize[0.011000000000000001`], 
+             AbsoluteThickness[2], 
+             RGBColor[0.1, 0.7, 0.3], 
+             Opacity[1], 
+             Dashing[{Small, Small}]], 
+            Directive[
+             PointSize[0.011000000000000001`], 
+             AbsoluteThickness[2], 
+             RGBColor[0.2, 0.4, 0.9], 
+             Opacity[1], 
+             Dashing[{0, Small}]], 
+            Directive[
+             PointSize[0.011000000000000001`], 
+             AbsoluteThickness[2], 
+             RGBColor[0.9, 0.2, 0.2], 
+             Opacity[0.6], 
+             Dashing[0.01]]}, 
+          "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+              (Identity[#]& )[
+               Part[#, 1]], 
+              (Identity[#]& )[
+               Part[#, 2]]}& ), 
+            "ScalingFunctions" -> {{Identity, Identity}, {
+              Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> False|>,
+         "Meta" -> <|
+         "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+          ListPlot, "GroupHighlight" -> False|>|>, 
+       "DynamicHighlight"]], {{}, {}}}, InsetBox[
+     TemplateBox[{
+       TemplateBox[{
+         SubscriptBox["\"\[Theta]\"", "1"], "\"=\"", 
+         SubscriptBox["\"\[Theta]\"", "2"], "\"=\"", 
+         FractionBox["\[Pi]", "5"]}, "RowDefault"], 
+       TemplateBox[{
+         SubscriptBox["\"\[Theta]\"", "1"], "\"=\"", 
+         SubscriptBox["\"\[Theta]\"", "2"], "\"=\"", 
+         FractionBox[
+          RowBox[{"2", " ", "\[Pi]"}], "5"]}, "RowDefault"], 
+       TemplateBox[{
+         SubscriptBox["\"\[Theta]\"", "1"], "\"=\"", 
+         SubscriptBox["\"\[Theta]\"", "2"], "\"=\"", 
+         FractionBox[
+          RowBox[{"3", " ", "\[Pi]"}], "5"]}, "RowDefault"], 
+       TemplateBox[{
+         SubscriptBox["\"\[Theta]\"", "1"], "\"=\"", 
+         SubscriptBox["\"\[Theta]\"", "2"], "\"=\"", 
+         FractionBox[
+          RowBox[{"4", " ", "\[Pi]"}], "5"]}, "RowDefault"]},
+      "LineLegend",
+      DisplayFunction->(FormBox[
+        StyleBox[
+         StyleBox[
+          PaneBox[
+           TagBox[
+            GridBox[{{
+               TagBox[
+                GridBox[{{
+                   GraphicsBox[{{
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[2], 
+                    RGBColor[0.9, 0.2, 0.2], 
+                    Opacity[0.6], 
+                    Dashing[0.13846153846153847`]], {
+                    LineBox[{{0, 18}, {26, 18}}]}}, {
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[2], 
+                    RGBColor[0.9, 0.2, 0.2], 
+                    Opacity[0.6], 
+                    Dashing[0.13846153846153847`]], {
+                    InsetBox[
+                    GraphicsBox[{{
+                    GrayLevel[1], 
+                    DiskBox[{0, 0}, 
+                    Offset[{3, 3}]]}, 
+                    AbsoluteThickness[1.5], 
+                    Dashing[{}], 
+                    CircleBox[{0, 0}, 
+                    Offset[{3, 3}]]}, {DefaultBaseStyle -> {"Graphics", {
+                    AbsolutePointSize[6]}, 
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[2], 
+                    RGBColor[0.9, 0.2, 0.2], 
+                    Opacity[0.6], 
+                    Dashing[0.13846153846153847`]]}}], 
+                    NCache[
+                    Scaled[{
+                    Rational[1, 2], 
+                    Rational[1, 2]}], 
+                    Scaled[{0.5, 0.5}]], Automatic, 
+                    Scaled[1]]}}}, AspectRatio -> Full, ImageSize -> {26, 18},
+                     PlotRangePadding -> None, ImagePadding -> Automatic, 
+                    BaselinePosition -> (Scaled[-0.03777777777777777] -> 
+                    Baseline)], #, 
+                   GraphicsBox[{{
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[2], 
+                    RGBColor[0.2, 0.4, 0.9], 
+                    Opacity[1], 
+                    Dashing[{0, Small}]], {
+                    LineBox[{{0, 18}, {26, 18}}]}}, {
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[2], 
+                    RGBColor[0.2, 0.4, 0.9], 
+                    Opacity[1], 
+                    Dashing[{0, Small}]], {
+                    InsetBox[
+                    GraphicsBox[{{
+                    GrayLevel[1], 
+                    PolygonBox[
+                    NCache[{
+                    Offset[{0, 4}], 
+                    Offset[{(-2) 3^Rational[1, 2], -2}], 
+                    Offset[{2 3^Rational[1, 2], -2}]}, {
+                    Offset[{0, 4}], 
+                    Offset[{-3.4641016151377544`, -2}], 
+                    Offset[{3.4641016151377544`, -2}]}]]}, 
+                    AbsoluteThickness[1.5], 
+                    Dashing[{}], 
+                    JoinedCurveBox[
+                    NCache[
+                    Line[{
+                    Offset[{0, 4}], 
+                    Offset[{(-2) 3^Rational[1, 2], -2}], 
+                    Offset[{2 3^Rational[1, 2], -2}], 
+                    Offset[{0, 4}]}], 
+                    Line[{
+                    Offset[{0, 4}], 
+                    Offset[{-3.4641016151377544`, -2}], 
+                    Offset[{3.4641016151377544`, -2}], 
+                    Offset[{0, 4}]}]], CurveClosed -> True]}, {
+                    DefaultBaseStyle -> {"Graphics", {
+                    AbsolutePointSize[6]}, 
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[2], 
+                    RGBColor[0.2, 0.4, 0.9], 
+                    Opacity[1], 
+                    Dashing[{0, Small}]]}}], 
+                    NCache[
+                    Scaled[{
+                    Rational[1, 2], 
+                    Rational[1, 2]}], 
+                    Scaled[{0.5, 0.5}]], Automatic, 
+                    Scaled[1]]}}}, AspectRatio -> Full, ImageSize -> {26, 18},
+                     PlotRangePadding -> None, ImagePadding -> Automatic, 
+                    BaselinePosition -> (Scaled[-0.03777777777777777] -> 
+                    Baseline)], #2}}, 
+                 GridBoxAlignment -> {
+                  "Columns" -> {Center, Left}, "Rows" -> {{Baseline}}}, 
+                 AutoDelete -> False, 
+                 GridBoxDividers -> {
+                  "Columns" -> {{False}}, "Rows" -> {{False}}}, 
+                 GridBoxItemSize -> {"Columns" -> {{All}}, "Rows" -> {{All}}},
+                  GridBoxSpacings -> {"Columns" -> {{0.8, 0.5}}}], "Grid"]}, {
+              
+               TagBox[
+                GridBox[{{
+                   GraphicsBox[{{
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[2], 
+                    RGBColor[0.1, 0.7, 0.3], 
+                    Opacity[1], 
+                    Dashing[{Small, Small}]], {
+                    LineBox[{{0, 18}, {26, 18}}]}}, {
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[2], 
+                    RGBColor[0.1, 0.7, 0.3], 
+                    Opacity[1], 
+                    Dashing[{Small, Small}]], {
+                    InsetBox[
+                    GraphicsBox[{{
+                    GrayLevel[1], 
+                    PolygonBox[{
+                    Offset[{0, 3.75}], 
+                    Offset[{3.75, 0}], 
+                    Offset[{0, -3.75}], 
+                    Offset[{-3.75, 0}]}]}, 
+                    AbsoluteThickness[1.5], 
+                    Dashing[{}], 
+                    LineBox[{
+                    Offset[{0, 3.75}], 
+                    Offset[{3.75, 0}], 
+                    Offset[{0, -3.75}], 
+                    Offset[{-3.75, 0}], 
+                    Offset[{0, 3.75}]}]}, {DefaultBaseStyle -> {"Graphics", {
+                    AbsolutePointSize[6]}, 
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[2], 
+                    RGBColor[0.1, 0.7, 0.3], 
+                    Opacity[1], 
+                    Dashing[{Small, Small}]]}}], 
+                    NCache[
+                    Scaled[{
+                    Rational[1, 2], 
+                    Rational[1, 2]}], 
+                    Scaled[{0.5, 0.5}]], Automatic, 
+                    Scaled[1]]}}}, AspectRatio -> Full, ImageSize -> {26, 18},
+                     PlotRangePadding -> None, ImagePadding -> Automatic, 
+                    BaselinePosition -> (Scaled[-0.03777777777777777] -> 
+                    Baseline)], #3, 
+                   GraphicsBox[{{
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[2], 
+                    RGBColor[1, 0.5, 0], 
+                    Opacity[1], 
+                    Dashing[{0, Small, Small, Small}]], {
+                    LineBox[{{0, 18}, {26, 18}}]}}, {
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[2], 
+                    RGBColor[1, 0.5, 0], 
+                    Opacity[1], 
+                    Dashing[{0, Small, Small, Small}]], {
+                    InsetBox[
+                    GraphicsBox[{{
+                    GrayLevel[1], 
+                    PolygonBox[{
+                    Offset[{-2.75, -2.75}], 
+                    Offset[{2.75, -2.75}], 
+                    Offset[{2.75, 2.75}], 
+                    Offset[{-2.75, 2.75}], 
+                    Offset[{-2.75, -2.75}]}]}, 
+                    AbsoluteThickness[1.5], 
+                    Dashing[{}], 
+                    LineBox[{
+                    Offset[{-2.75, -2.75}], 
+                    Offset[{2.75, -2.75}], 
+                    Offset[{2.75, 2.75}], 
+                    Offset[{-2.75, 2.75}], 
+                    Offset[{-2.75, -2.75}]}]}, {
+                    DefaultBaseStyle -> {"Graphics", {
+                    AbsolutePointSize[6]}, 
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[2], 
+                    RGBColor[1, 0.5, 0], 
+                    Opacity[1], 
+                    Dashing[{0, Small, Small, Small}]]}}], 
+                    NCache[
+                    Scaled[{
+                    Rational[1, 2], 
+                    Rational[1, 2]}], 
+                    Scaled[{0.5, 0.5}]], Automatic, 
+                    Scaled[1]]}}}, AspectRatio -> Full, ImageSize -> {26, 18},
+                     PlotRangePadding -> None, ImagePadding -> Automatic, 
+                    BaselinePosition -> (Scaled[-0.03777777777777777] -> 
+                    Baseline)], #4}}, 
+                 GridBoxAlignment -> {
+                  "Columns" -> {Center, Left}, "Rows" -> {{Baseline}}}, 
+                 AutoDelete -> False, 
+                 GridBoxDividers -> {
+                  "Columns" -> {{False}}, "Rows" -> {{False}}}, 
+                 GridBoxItemSize -> {"Columns" -> {{All}}, "Rows" -> {{All}}},
+                  GridBoxSpacings -> {"Columns" -> {{0.8, 0.5}}}], "Grid"]}}, 
+             GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+             AutoDelete -> False, 
+             GridBoxDividers -> {"Columns" -> {{None}}, "Rows" -> {{None}}}, 
+             GridBoxItemSize -> {"Columns" -> {{All}}, "Rows" -> {{All}}}, 
+             GridBoxSpacings -> {"Columns" -> {{0}}, "Rows" -> {{1}}}], 
+            "Grid"], Alignment -> Left, AppearanceElements -> None, 
+           ImageMargins -> {{0, 0}, {0, 0}}, ImageSizeAction -> 
+           "ResizeToFit"], LineIndent -> 0, StripOnInput -> False], {
+         FontFamily -> "Times New Roman", FontSize -> 26, 
+          GrayLevel[0]}, Background -> Automatic, StripOnInput -> False], 
+        TraditionalForm]& ),
+      Editable->True,
+      InterpretationFunction:>(RowBox[{"LineLegend", "[", 
+         RowBox[{
+           RowBox[{"{", 
+             RowBox[{
+               RowBox[{"Directive", "[", 
+                 RowBox[{
+                   RowBox[{"PointSize", "[", "0.011000000000000001`", "]"}], 
+                   ",", 
+                   RowBox[{"AbsoluteThickness", "[", "2", "]"}], ",", 
+                   
+                   TemplateBox[<|"color" -> RGBColor[0.9, 0.2, 0.2]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   RowBox[{"Opacity", "[", "0.6`", "]"}], ",", 
+                   RowBox[{"Dashing", "[", "0.01`", "]"}]}], "]"}], ",", 
+               RowBox[{"Directive", "[", 
+                 RowBox[{
+                   RowBox[{"PointSize", "[", "0.011000000000000001`", "]"}], 
+                   ",", 
+                   RowBox[{"AbsoluteThickness", "[", "2", "]"}], ",", 
+                   
+                   TemplateBox[<|"color" -> RGBColor[0.2, 0.4, 0.9]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   RowBox[{"Opacity", "[", "1", "]"}], ",", 
+                   RowBox[{"Dashing", "[", 
+                    RowBox[{"{", 
+                    RowBox[{"0", ",", "Small"}], "}"}], "]"}]}], "]"}], ",", 
+               RowBox[{"Directive", "[", 
+                 RowBox[{
+                   RowBox[{"PointSize", "[", "0.011000000000000001`", "]"}], 
+                   ",", 
+                   RowBox[{"AbsoluteThickness", "[", "2", "]"}], ",", 
+                   
+                   TemplateBox[<|"color" -> RGBColor[0.1, 0.7, 0.3]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   RowBox[{"Opacity", "[", "1", "]"}], ",", 
+                   RowBox[{"Dashing", "[", 
+                    RowBox[{"{", 
+                    RowBox[{"Small", ",", "Small"}], "}"}], "]"}]}], "]"}], 
+               ",", 
+               RowBox[{"Directive", "[", 
+                 RowBox[{
+                   RowBox[{"PointSize", "[", "0.011000000000000001`", "]"}], 
+                   ",", 
+                   RowBox[{"AbsoluteThickness", "[", "2", "]"}], ",", 
+                   
+                   TemplateBox[<|"color" -> RGBColor[1, 0.5, 0]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   RowBox[{"Opacity", "[", "1", "]"}], ",", 
+                   RowBox[{"Dashing", "[", 
+                    RowBox[{"{", 
+                    RowBox[{"0", ",", "Small", ",", "Small", ",", "Small"}], 
+                    "}"}], "]"}]}], "]"}]}], "}"}], ",", 
+           RowBox[{"{", 
+             RowBox[{#, ",", #2, ",", #3, ",", #4}], "}"}], ",", 
+           RowBox[{"LabelStyle", "\[Rule]", 
+             RowBox[{"{", 
+               RowBox[{
+                 RowBox[{"FontFamily", "\[Rule]", "\"Times New Roman\""}], 
+                 ",", 
+                 RowBox[{"FontSize", "\[Rule]", "26"}], ",", "Plain", ",", 
+                 
+                 TemplateBox[<|"color" -> GrayLevel[0]|>, 
+                  "GrayLevelColorSwatchTemplate"]}], "}"}]}], ",", 
+           RowBox[{"LegendMarkers", "\[Rule]", 
+             RowBox[{"{", 
+               RowBox[{
+                 RowBox[{"{", 
+                   RowBox[{
+                    GraphicsBox[{{
+                    GrayLevel[1], 
+                    DiskBox[{0, 0}, 
+                    Offset[{3, 3}]]}, 
+                    AbsoluteThickness[1.5], 
+                    Dashing[{}], 
+                    CircleBox[{0, 0}, 
+                    Offset[{3, 3}]]}], ",", "9.75`"}], "}"}], ",", 
+                 RowBox[{"{", 
+                   RowBox[{
+                    GraphicsBox[{{
+                    GrayLevel[1], 
+                    PolygonBox[
+                    NCache[{
+                    Offset[{0, 4}], 
+                    Offset[{(-2) 3^Rational[1, 2], -2}], 
+                    Offset[{2 3^Rational[1, 2], -2}]}, {
+                    Offset[{0, 4}], 
+                    Offset[{-3.4641016151377544`, -2}], 
+                    Offset[{3.4641016151377544`, -2}]}]]}, 
+                    AbsoluteThickness[1.5], 
+                    Dashing[{}], 
+                    JoinedCurveBox[
+                    NCache[
+                    Line[{
+                    Offset[{0, 4}], 
+                    Offset[{(-2) 3^Rational[1, 2], -2}], 
+                    Offset[{2 3^Rational[1, 2], -2}], 
+                    Offset[{0, 4}]}], 
+                    Line[{
+                    Offset[{0, 4}], 
+                    Offset[{-3.4641016151377544`, -2}], 
+                    Offset[{3.4641016151377544`, -2}], 
+                    Offset[{0, 4}]}]], CurveClosed -> True]}], ",", "9.75`"}],
+                    "}"}], ",", 
+                 RowBox[{"{", 
+                   RowBox[{
+                    GraphicsBox[{{
+                    GrayLevel[1], 
+                    PolygonBox[{
+                    Offset[{0, 3.75}], 
+                    Offset[{3.75, 0}], 
+                    Offset[{0, -3.75}], 
+                    Offset[{-3.75, 0}]}]}, 
+                    AbsoluteThickness[1.5], 
+                    Dashing[{}], 
+                    LineBox[{
+                    Offset[{0, 3.75}], 
+                    Offset[{3.75, 0}], 
+                    Offset[{0, -3.75}], 
+                    Offset[{-3.75, 0}], 
+                    Offset[{0, 3.75}]}]}], ",", "9.75`"}], "}"}], ",", 
+                 RowBox[{"{", 
+                   RowBox[{
+                    GraphicsBox[{{
+                    GrayLevel[1], 
+                    PolygonBox[{
+                    Offset[{-2.75, -2.75}], 
+                    Offset[{2.75, -2.75}], 
+                    Offset[{2.75, 2.75}], 
+                    Offset[{-2.75, 2.75}], 
+                    Offset[{-2.75, -2.75}]}]}, 
+                    AbsoluteThickness[1.5], 
+                    Dashing[{}], 
+                    LineBox[{
+                    Offset[{-2.75, -2.75}], 
+                    Offset[{2.75, -2.75}], 
+                    Offset[{2.75, 2.75}], 
+                    Offset[{-2.75, 2.75}], 
+                    Offset[{-2.75, -2.75}]}]}], ",", "9.75`"}], "}"}]}], 
+               "}"}]}], ",", 
+           RowBox[{"LegendMarkerSize", "\[Rule]", 
+             RowBox[{"{", 
+               RowBox[{"26", ",", "18"}], "}"}]}], ",", 
+           RowBox[{"LegendMargins", "\[Rule]", "0"}], ",", 
+           RowBox[{"LegendLayout", "\[Rule]", 
+             RowBox[{"{", 
+               RowBox[{"\"Row\"", ",", "2"}], "}"}]}]}], "]"}]& )], 
+     Scaled[{0.01, 0.99}], ImageScaled[{0, 1}],
+     BaseStyle->{FontSize -> Larger},
+     FormatType->StandardForm]},
+   AspectRatio->0.618,
+   Axes->False,
+   AxesLabel->{None, None},
+   AxesOrigin->{0, 0},
+   Background->GrayLevel[1],
+   BaseStyle->{FontFamily -> "Times New Roman", FontSize -> 26},
+   DefaultBaseStyle->{"PlotGraphics", "Graphics"},
+   DisplayFunction->Identity,
+   Frame->True,
+   FrameLabel->{
+     FormBox[
+      StyleBox[
+       TemplateBox[{
+         SubscriptBox["\"s\"", "1"], "\"=\"", 
+         SubscriptBox["\"s\"", "2"]}, "RowDefault"], FontFamily -> 
+       "Times New Roman", FontSize -> 28, Plain, 
+       GrayLevel[0], StripOnInput -> False], TraditionalForm], 
+     FormBox[
+      StyleBox[
+      "\"E\"", FontFamily -> "Times New Roman", FontSize -> 28, Plain, 
+       GrayLevel[0], StripOnInput -> False], TraditionalForm]},
+   FrameStyle->Directive[
+     GrayLevel[0], 
+     Thickness[0.003]],
+   FrameTicks->{{Automatic, Automatic}, {Automatic, Automatic}},
+   FrameTicksStyle->Directive[
+     GrayLevel[0], FontFamily -> "Times New Roman", FontSize -> 26, Plain, 
+     Thickness[0.003]],
+   GridLines->{None, None},
+   GridLinesStyle->Directive[
+     GrayLevel[0.5, 0.4]],
+   ImagePadding->All,
+   ImageSize->{650, 438},
+   LabelStyle->Directive[
+    FontFamily -> "Times New Roman", FontSize -> 26, Plain, 
+     GrayLevel[0]],
+   Method->{
+    "AxisPadding" -> Scaled[0.02], "DefaultBoundaryStyle" -> Automatic, 
+     "DefaultGraphicsInteraction" -> {
+      "Version" -> 1.2, "TrackMousePosition" -> {True, False}, 
+       "Effects" -> {
+        "Highlight" -> {"ratio" -> 2}, "HighlightPoint" -> {"ratio" -> 2}, 
+         "Droplines" -> {
+          "freeformCursorMode" -> True, 
+           "placement" -> {"x" -> "All", "y" -> "None"}}}}, 
+     "DefaultMeshStyle" -> AbsolutePointSize[6], "DefaultPlotStyle" -> {
+       Directive[
+        RGBColor[0.24, 0.6, 0.8], 
+        AbsoluteThickness[2]], 
+       Directive[
+        RGBColor[0.95, 0.627, 0.1425], 
+        AbsoluteThickness[2]], 
+       Directive[
+        RGBColor[0.455, 0.7, 0.21], 
+        AbsoluteThickness[2]], 
+       Directive[
+        RGBColor[0.922526, 0.385626, 0.209179], 
+        AbsoluteThickness[2]], 
+       Directive[
+        RGBColor[0.578, 0.51, 0.85], 
+        AbsoluteThickness[2]], 
+       Directive[
+        RGBColor[0.772079, 0.431554, 0.102387], 
+        AbsoluteThickness[2]], 
+       Directive[
+        RGBColor[0., 0.6, 0.6], 
+        AbsoluteThickness[2]], 
+       Directive[
+        RGBColor[0.9, 0.36, 0.684], 
+        AbsoluteThickness[2]], 
+       Directive[
+        RGBColor[0.56, 0.7, 0.], 
+        AbsoluteThickness[2]], 
+       Directive[
+        RGBColor[0.9, 0.54, 0.], 
+        AbsoluteThickness[2]], 
+       Directive[
+        RGBColor[0.585, 0.5976, 0.9], 
+        AbsoluteThickness[2]], 
+       Directive[
+        RGBColor[0.9, 0.45, 0.45], 
+        AbsoluteThickness[2]], 
+       Directive[
+        RGBColor[0.7632186717367254, 0.8174402144034898, 0.], 
+        AbsoluteThickness[2]], 
+       Directive[
+        RGBColor[
+        0.8554632469481959, 0.24885384718327969`, 0.8334053873948551], 
+        AbsoluteThickness[2]], 
+       Directive[
+        RGBColor[
+        0.032972823413648836`, 0.7396719749139476, 0.534700104525218], 
+        AbsoluteThickness[2]]}, "DomainPadding" -> Scaled[0.02], 
+     "PointSizeFunction" -> "SmallPointSize", "RangePadding" -> Scaled[0.05], 
+     "OptimizePlotMarkers" -> True, "IncludeHighlighting" -> Automatic, 
+     "HighlightStyle" -> Automatic, "OptimizePlotMarkers" -> True, 
+     "IncludeHighlighting" -> "CurrentSet", "HighlightStyle" -> Automatic, 
+     "OptimizePlotMarkers" -> True, 
+     "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+         (Identity[#]& )[
+          Part[#, 1]], 
+         (Identity[#]& )[
+          Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+         (Identity[#]& )[
+          Part[#, 1]], 
+         (Identity[#]& )[
+          Part[#, 2]]}& )}},
+   PlotInteractivity:>True,
+   PlotRange->{{0, 1.}, {-0.1, 0.5}},
+   PlotRangeClipping->True,
+   PlotRangePadding->{{
+      Scaled[0.02], 
+      Scaled[0.02]}, {None, None}},
+   RotateLabel->True,
+   Ticks->{Automatic, Automatic}],
+  InterpretTemplate[Legended[
+    Graphics[{{}, 
+      Annotation[{{{}, {}, 
+         Annotation[{
+           Hue[0.67, 0.6, 0.6], 
+           Directive[
+            PointSize[0.011000000000000001`], 
+            AbsoluteThickness[2], 
+            RGBColor[0.9, 0.2, 0.2], 
+            Opacity[0.6], 
+            Dashing[0.01]], 
+           Line[CompressedData["
+1:eJxTTMoPSmViYGAQBWIQDQPix9/c1Jc6aD9rJgistJ8UoHBNlBPG32nPteuD
+dcKNA/bGYHDYXq/pyZc33Qeg8iftpbiWB9eoH7CHmHbB/trUKkvX2P1Q9Zft
+pU4u6unw3GefBgbX7M9lLXltIrUXqv+mvfyKbKGaq7vtz54BgTv2r4T+SRQ0
+7oKa98C+sFN5qa7KTqj6h/b8nNf+8B7ZDjX/sX15X53d/fRtUP1P7OcoTTFX
+EN8Kte+ZPedsbg2bW5uh5r2wN66/l3Fw1yaoeS/te7Zkb+g5vBFq3mv7mtZ1
+Xx8ybISa98Ze902LQU7DBqh57+ynBipelwvcADXvg/3E5TPsvzdtsAcAXwiW
+sA==
+            "]]}, "Charting`Private`Tag#1"], 
+         Annotation[{
+           Hue[0.9060679774997897, 0.6, 0.6], 
+           Directive[
+            PointSize[0.011000000000000001`], 
+            AbsoluteThickness[2], 
+            RGBColor[0.2, 0.4, 0.9], 
+            Opacity[1], 
+            Dashing[{0, Small}]], 
+           Line[CompressedData["
+1:eJxTTMoPSmViYGAQBWIQDQPix9/c1Jc6aD9rJgistDe7sNH+468DUP5Oe8a6
+3PePlhywNwaDw/ZcOy08ZJVh8iftn/tYP+36v88eYtoF+4KInO3T2vdC1V+2
+TxH+9HjD2932aWBwzV5c0CR9h90uqP6b9iIGpXODWnfYnz0DAnfsL7P7KZme
+2gY174H9IqXDiSUiW6HqH9p7nD9SeSFzM9T8x/ZMqin//pzbCNX/xD6Fc9av
+h+4boPY9szc/kcawev1aqHkv7DOL/sjNZl4NNe+l/ZP+zIUiE1dAzXttz5i0
+vbAwdhnUvDf2b+bUXpPOWwI17519G+sNnR0nFkHN+2D/htOz1qV4oT0Avx2Y
+UA==
+            "]]}, "Charting`Private`Tag#2"], 
+         Annotation[{
+           Hue[0.1421359549995791, 0.6, 0.6], 
+           Directive[
+            PointSize[0.011000000000000001`], 
+            AbsoluteThickness[2], 
+            RGBColor[0.1, 0.7, 0.3], 
+            Opacity[1], 
+            Dashing[{Small, Small}]], 
+           Line[CompressedData["
+1:eJxTTMoPSmViYGAQBWIQDQOix9/c1Jc6aD9rJgistH96Zh730bMHoPyd9qc2
+f0vezHTA3hgMDtufZrll/2TnXqj8SftdDFo/qr/ssoeYdsHe5JKieubj7VD1
+l+0N+5pOOK/cYp8GBtfsdTzCpLPiN0L137RPOqS86oTBGvuzZ0Dgjr38jUnb
+zx9eCjXvgf2Gz5xVXZLzoeof2it8W/kt1mIy1PzH9g3dm67x/6uH6n9ir6Co
+d/HyyeT9EPue2b9pKWy9bdGxH2LeC3sDgZ3PDa5N2Q8x76U9h6ia95LJc/ZD
+zHtt3/DO9KTHwoX7Iea9sdc51jd1YsYSqHnv7KumSZ24MG0Z1LwP9nx37ywW
+U16xHwB+qp6B
+            "]]}, "Charting`Private`Tag#3"], 
+         Annotation[{
+           Hue[0.37820393249936934`, 0.6, 0.6], 
+           Directive[
+            PointSize[0.011000000000000001`], 
+            AbsoluteThickness[2], 
+            RGBColor[1, 0.5, 0], 
+            Opacity[1], 
+            Dashing[{0, Small, Small, Small}]], 
+           Line[CompressedData["
+1:eJxTTMoPSmViYGAQBWIQDQNSx9/c1Jc6aD9rJgistJc0UN/07sx+KH+nffqD
+zY38wrvsjcHgsH3J09svJh7YBJU/aS8jNoP9/ael9hDTLtjf4doxMyKiB6r+
+sr3HdtdUlcz2/WlgcM2+YIb+fPH78/dD9N+0v5B+XN6md9n+s2dA4I79DQON
+ytrclfsh5j2wN/j04tvEWSug6h/ay9xsT2qMW7IfYv5jewWmlOMPomdB9T+x
+b1iobXFhRg3Uvmf2DX/Obe/r74e674X9gaUa60Q3LYG6/6X9lTnrFwkYbYS6
+97U9x8FjVul+O+wh5r2xjzHcujO0e789xLx39ko7DRa+yzgMNe+DfdGbs0t+
+cx23BwAiqJ4z
+            "]]}, "Charting`Private`Tag#4"]}, {
+         Annotation[{
+           Directive[
+            PointSize[0.011000000000000001`], 
+            AbsoluteThickness[2], 
+            RGBColor[0.9, 0.2, 0.2], 
+            Opacity[0.6], 
+            Dashing[0.01]], 
+           GeometricTransformation[
+            Inset[
+             Style[
+              Graphics[{{
+                 GrayLevel[1], 
+                 Disk[{0, 0}, 
+                  Offset[{3, 3}]]}, 
+                AbsoluteThickness[1.5], 
+                Dashing[{}], 
+                Circle[{0, 0}, 
+                 Offset[{3, 3}]]}], 
+              GraphicsBoxOptions -> {DefaultBaseStyle -> Directive[
+                  PointSize[0.011000000000000001`], 
+                  AbsoluteThickness[2], 
+                  RGBColor[0.9, 0.2, 0.2], 
+                  Opacity[0.6], 
+                  Dashing[0.01]]}], {0., 0.}, Automatic, 
+             Scaled[9.75]], CompressedData["
+1:eJxTTMoPSmVmYGAQBWJGIGZiQADx429u6ksdtJ81EwRW2k8KULgmygnj77Tn
+2vXBOuHGAXtjMDhsr9f05Mub7gNQ+ZP2UlzLg2vUD9hDTLtgf21qlaVr7H6o
++sv2UicX9XR47rNPA4Nr9ueylrw2kdoL1X/TXn5FtlDN1d32Z8+AwB37V0L/
+JAoad0HNe2Bf2Km8VFdlJ1T9Q3t+zmt/eI9sh5r/2L68r87ufvo2qP4n9nOU
+ppgriG+F2vfMnnM2t4bNrc1Q817YG9ffyzi4axPUvJf2PVuyN/Qc3gg177V9
+Teu6rw8ZNkLNe2Ov+6bFIKdhA9S8d/ZTAxWvywVugJr3wX7i8hn235s22AMA
+aMSWsg==
+            "]]}, "Charting`Private`Tag#1"], 
+         Annotation[{
+           Directive[
+            PointSize[0.011000000000000001`], 
+            AbsoluteThickness[2], 
+            RGBColor[0.2, 0.4, 0.9], 
+            Opacity[1], 
+            Dashing[{0, Small}]], 
+           GeometricTransformation[
+            Inset[
+             Style[
+              Graphics[{{
+                 GrayLevel[1], 
+                 Polygon[{
+                   Offset[{0, 4}], 
+                   Offset[{(-2) 3^Rational[1, 2], -2}], 
+                   Offset[{2 3^Rational[1, 2], -2}]}]}, 
+                AbsoluteThickness[1.5], 
+                Dashing[{}], 
+                JoinedCurve[
+                 Line[{
+                   Offset[{0, 4}], 
+                   Offset[{(-2) 3^Rational[1, 2], -2}], 
+                   Offset[{2 3^Rational[1, 2], -2}], 
+                   Offset[{0, 4}]}], CurveClosed -> True]}], 
+              GraphicsBoxOptions -> {DefaultBaseStyle -> Directive[
+                  PointSize[0.011000000000000001`], 
+                  AbsoluteThickness[2], 
+                  RGBColor[0.2, 0.4, 0.9], 
+                  Opacity[1], 
+                  Dashing[{0, Small}]]}], {0., 0.}, Automatic, 
+             Scaled[9.75]], CompressedData["
+1:eJxTTMoPSmVmYGAQBWJGIGZiQADx429u6ksdtJ81EwRW2ptd2Gj/8dcBKH+n
+PWNd7vtHSw7YG4PBYXuunRYessow+ZP2z32sn3b932cPMe2CfUFEzvZp7Xuh
+6i/bpwh/erzh7W77NDC4Zi8uaJK+w24XVP9NexGD0rlBrTvsz54BgTv2l9n9
+lExPbYOa98B+kdLhxBKRrVD1D+09zh+pvJC5GWr+Y3sm1ZR/f85thOp/Yp/C
+OevXQ/cNUPue2ZufSGNYvX4t1LwX9plFf+RmM6+GmvfS/kl/5kKRiSug5r22
+Z0zaXlgYuwxq3hv7N3Nqr0nnLYGa986+jfWGzo4Ti6DmfbB/w+lZ61K80B4A
+yNmYUg==
+            "]]}, "Charting`Private`Tag#2"], 
+         Annotation[{
+           Directive[
+            PointSize[0.011000000000000001`], 
+            AbsoluteThickness[2], 
+            RGBColor[0.1, 0.7, 0.3], 
+            Opacity[1], 
+            Dashing[{Small, Small}]], 
+           GeometricTransformation[
+            Inset[
+             Style[
+              Graphics[{{
+                 GrayLevel[1], 
+                 Polygon[{
+                   Offset[{0, 3.75}], 
+                   Offset[{3.75, 0}], 
+                   Offset[{0, -3.75}], 
+                   Offset[{-3.75, 0}]}]}, 
+                AbsoluteThickness[1.5], 
+                Dashing[{}], 
+                Line[{
+                  Offset[{0, 3.75}], 
+                  Offset[{3.75, 0}], 
+                  Offset[{0, -3.75}], 
+                  Offset[{-3.75, 0}], 
+                  Offset[{0, 3.75}]}]}], 
+              GraphicsBoxOptions -> {DefaultBaseStyle -> Directive[
+                  PointSize[0.011000000000000001`], 
+                  AbsoluteThickness[2], 
+                  RGBColor[0.1, 0.7, 0.3], 
+                  Opacity[1], 
+                  Dashing[{Small, Small}]]}], {0., 0.}, Automatic, 
+             Scaled[9.75]], CompressedData["
+1:eJxTTMoPSmVmYGAQBWJGIGZiQADR429u6ksdtJ81EwRW2j89M4/76NkDUP5O
++1ObvyVvZjpgbwwGh+1Ps9yyf7JzL1T+pP0uBq0f1V922UNMu2BvcklRPfPx
+dqj6y/aGfU0nnFdusU8Dg2v2Oh5h0lnxG6H6b9onHVJedcJgjf3ZMyBwx17+
+xqTt5w8vhZr3wH7DZ86qLsn5UPUP7RW+rfwWazEZav5j+4buTdf4/9VD9T+x
+V1DUu3j5ZPJ+iH3P7N+0FLbetujYDzHvhb2BwM7nBtem7IeY99KeQ1TNe8nk
+Ofsh5r22b3hnetJj4cL9EPPe2Osc65s6MWMJ1Lx39lXTpE5cmLYMat4He767
+dxaLKa/YDwCIZp6D
+            "]]}, "Charting`Private`Tag#3"], 
+         Annotation[{
+           Directive[
+            PointSize[0.011000000000000001`], 
+            AbsoluteThickness[2], 
+            RGBColor[1, 0.5, 0], 
+            Opacity[1], 
+            Dashing[{0, Small, Small, Small}]], 
+           GeometricTransformation[
+            Inset[
+             Style[
+              Graphics[{{
+                 GrayLevel[1], 
+                 Polygon[{
+                   Offset[{-2.75, -2.75}], 
+                   Offset[{2.75, -2.75}], 
+                   Offset[{2.75, 2.75}], 
+                   Offset[{-2.75, 2.75}], 
+                   Offset[{-2.75, -2.75}]}]}, 
+                AbsoluteThickness[1.5], 
+                Dashing[{}], 
+                Line[{
+                  Offset[{-2.75, -2.75}], 
+                  Offset[{2.75, -2.75}], 
+                  Offset[{2.75, 2.75}], 
+                  Offset[{-2.75, 2.75}], 
+                  Offset[{-2.75, -2.75}]}]}], 
+              GraphicsBoxOptions -> {DefaultBaseStyle -> Directive[
+                  PointSize[0.011000000000000001`], 
+                  AbsoluteThickness[2], 
+                  RGBColor[1, 0.5, 0], 
+                  Opacity[1], 
+                  Dashing[{0, Small, Small, Small}]]}], {0., 0.}, Automatic, 
+             Scaled[9.75]], CompressedData["
+1:eJxTTMoPSmVmYGAQBWJGIGZiQACp429u6ksdtJ81EwRW2ksaqG96d2Y/lL/T
+Pv3B5kZ+4V32xmBw2L7k6e0XEw9sgsqftJcRm8H+/tNSe4hpF+zvcO2YGRHR
+A1V/2d5ju2uqSmb7/jQwuGZfMEN/vvj9+fsh+m/aX0g/Lm/Tu2z/2TMgcMf+
+hoFGZW3uyv0Q8x7YG3x68W3irBVQ9Q/tZW62JzXGLdkPMf+xvQJTyvEH0bOg
++p/YNyzUtrgwowZq3zP7hj/ntvf190Pd98L+wFKNdaKblkDd/9L+ypz1iwSM
+NkLd+9qe4+Axq3S/HfYQ897Yxxhu3Rnavd8eYt47e6WdBgvfZRyGmvfBvujN
+2SW/uY7bAwAsZJ41
+            "]]}, "Charting`Private`Tag#4"]}}, <|
+       "HighlightElements" -> <|
+         "Label" -> {"XYLabel"}, "Ball" -> {"IndicatedBall"}|>, 
+        "LayoutOptions" -> <|
+         "PanelPlotLayout" -> <||>, "PlotRange" -> {{0, 1.}, {-0.1, 0.5}}, 
+          "Frame" -> {{True, True}, {True, True}}, "AxesOrigin" -> {0, 0}, 
+          "ImageSize" -> {600, 370.8}, "Axes" -> {True, True}, 
+          "LabelStyle" -> {FontFamily -> "Times New Roman", FontSize -> 15, 
+            GrayLevel[0], FontWeight -> Bold}, "AspectRatio" -> 0.618, 
+          "DefaultStyle" -> {
+            Directive[
+             PointSize[0.011000000000000001`], 
+             AbsoluteThickness[2], 
+             RGBColor[1, 0.5, 0], 
+             Opacity[1], 
+             Dashing[{0, Small, Small, Small}]], 
+            Directive[
+             PointSize[0.011000000000000001`], 
+             AbsoluteThickness[2], 
+             RGBColor[0.1, 0.7, 0.3], 
+             Opacity[1], 
+             Dashing[{Small, Small}]], 
+            Directive[
+             PointSize[0.011000000000000001`], 
+             AbsoluteThickness[2], 
+             RGBColor[0.2, 0.4, 0.9], 
+             Opacity[1], 
+             Dashing[{0, Small}]], 
+            Directive[
+             PointSize[0.011000000000000001`], 
+             AbsoluteThickness[2], 
+             RGBColor[0.9, 0.2, 0.2], 
+             Opacity[0.6], 
+             Dashing[0.01]]}, 
+          "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+              (Identity[#]& )[
+               Part[#, 1]], 
+              (Identity[#]& )[
+               Part[#, 2]]}& ), 
+            "ScalingFunctions" -> {{Identity, Identity}, {
+              Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> False|>,
+         "Meta" -> <|
+         "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+          ListPlot, "GroupHighlight" -> False|>|>, 
+       "DynamicHighlight"], {{}, {}}}, {
+     ImageSize -> {650, 438}, AspectRatio -> 0.618, ImagePadding -> All, 
+      Frame -> True, Axes -> False, Background -> GrayLevel[1], FrameStyle -> 
+      Directive[
+        GrayLevel[0], 
+        Thickness[0.003]], FrameTicksStyle -> Directive[
+        GrayLevel[0], FontFamily -> "Times New Roman", FontSize -> 26, Plain, 
+        
+        Thickness[0.003]], LabelStyle -> 
+      Directive[FontFamily -> "Times New Roman", FontSize -> 26, Plain, 
+        GrayLevel[0]], 
+      BaseStyle -> {FontFamily -> "Times New Roman", FontSize -> 26}, 
+      FrameTicks -> {{Automatic, Automatic}, {Automatic, Automatic}}, 
+      FrameLabel -> {
+        Style[
+         Row[{
+           Subscript["s", 1], "=", 
+           Subscript["s", 2]}], FontFamily -> "Times New Roman", FontSize -> 
+         28, Plain, 
+         GrayLevel[0]], 
+        Style["E", FontFamily -> "Times New Roman", FontSize -> 28, Plain, 
+         GrayLevel[0]]}, RotateLabel -> True, DisplayFunction -> Identity, 
+      DisplayFunction -> Identity, PlotInteractivity :> $PlotInteractivity, 
+      DefaultBaseStyle -> {"PlotGraphics", "Graphics"}, DisplayFunction -> 
+      Identity, PlotInteractivity :> $PlotInteractivity, 
+      DefaultBaseStyle -> {"PlotGraphics", "Graphics"}, AspectRatio -> 0.618, 
+      Axes -> {True, True}, AxesLabel -> {None, None}, AxesOrigin -> {0, 0}, 
+      DisplayFunction :> Identity, Frame -> {{True, True}, {True, True}}, 
+      FrameLabel -> {{
+         HoldForm["E"], None}, {
+         HoldForm[
+         "\!\(\*SubscriptBox[\(s\), \(1\)]\)=\!\(\*SubscriptBox[\(s\), \(2\)]\
+\)"], None}}, FrameStyle -> Directive[
+        GrayLevel[0], 
+        Thickness[0.005]], 
+      FrameTicks -> {{Automatic, Automatic}, {Automatic, Automatic}}, 
+      FrameTicksStyle -> Directive[
+        GrayLevel[0], 14, Bold, 
+        Thickness[0.005]], GridLines -> {None, None}, GridLinesStyle -> 
+      Directive[
+        GrayLevel[0.5, 0.4]], ImageSize -> 600, 
+      LabelStyle -> {FontFamily -> "Times New Roman", 15, 
+        GrayLevel[0], Bold}, 
+      Method -> {
+       "AxisPadding" -> Scaled[0.02], "DefaultBoundaryStyle" -> Automatic, 
+        "DefaultGraphicsInteraction" -> {
+         "Version" -> 1.2, "TrackMousePosition" -> {True, False}, 
+          "Effects" -> {
+           "Highlight" -> {"ratio" -> 2}, "HighlightPoint" -> {"ratio" -> 2}, 
+            "Droplines" -> {
+             "freeformCursorMode" -> True, 
+              "placement" -> {"x" -> "All", "y" -> "None"}}}}, 
+        "DefaultMeshStyle" -> AbsolutePointSize[6], "DefaultPlotStyle" -> {
+          Directive[
+           RGBColor[0.24, 0.6, 0.8], 
+           AbsoluteThickness[2]], 
+          Directive[
+           RGBColor[0.95, 0.627, 0.1425], 
+           AbsoluteThickness[2]], 
+          Directive[
+           RGBColor[0.455, 0.7, 0.21], 
+           AbsoluteThickness[2]], 
+          Directive[
+           RGBColor[0.922526, 0.385626, 0.209179], 
+           AbsoluteThickness[2]], 
+          Directive[
+           RGBColor[0.578, 0.51, 0.85], 
+           AbsoluteThickness[2]], 
+          Directive[
+           RGBColor[0.772079, 0.431554, 0.102387], 
+           AbsoluteThickness[2]], 
+          Directive[
+           RGBColor[0., 0.6, 0.6], 
+           AbsoluteThickness[2]], 
+          Directive[
+           RGBColor[0.9, 0.36, 0.684], 
+           AbsoluteThickness[2]], 
+          Directive[
+           RGBColor[0.56, 0.7, 0.], 
+           AbsoluteThickness[2]], 
+          Directive[
+           RGBColor[0.9, 0.54, 0.], 
+           AbsoluteThickness[2]], 
+          Directive[
+           RGBColor[0.585, 0.5976, 0.9], 
+           AbsoluteThickness[2]], 
+          Directive[
+           RGBColor[0.9, 0.45, 0.45], 
+           AbsoluteThickness[2]], 
+          Directive[
+           RGBColor[0.7632186717367254, 0.8174402144034898, 0.], 
+           AbsoluteThickness[2]], 
+          Directive[
+           RGBColor[
+           0.8554632469481959, 0.24885384718327969`, 0.8334053873948551], 
+           AbsoluteThickness[2]], 
+          Directive[
+           RGBColor[
+           0.032972823413648836`, 0.7396719749139476, 0.534700104525218], 
+           AbsoluteThickness[2]]}, "DomainPadding" -> Scaled[0.02], 
+        "PointSizeFunction" -> "SmallPointSize", "RangePadding" -> 
+        Scaled[0.05], "OptimizePlotMarkers" -> True, "IncludeHighlighting" -> 
+        Automatic, "HighlightStyle" -> Automatic, "OptimizePlotMarkers" -> 
+        True, "IncludeHighlighting" -> "CurrentSet", "HighlightStyle" -> 
+        Automatic, "OptimizePlotMarkers" -> True, 
+        "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+            (Identity[#]& )[
+             Part[#, 1]], 
+            (Identity[#]& )[
+             Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+            (Identity[#]& )[
+             Part[#, 1]], 
+            (Identity[#]& )[
+             Part[#, 2]]}& )}}, 
+      PlotInteractivity :> <|
+       "SystemLimits" -> 3000, "UserLimits" -> 10000, "UserInteractivity" -> 
+        True|>, PlotRange -> {{0, 1.}, {-0.1, 0.5}}, PlotRangeClipping -> 
+      True, PlotRangePadding -> {{
+         Scaled[0.02], 
+         Scaled[0.02]}, {None, None}}, Ticks -> {Automatic, Automatic}, 
+      PlotInteractivity :> $PlotInteractivity}], 
+    Placed[
+     Unevaluated[
+      LineLegend[{
+        Directive[
+         PointSize[0.011000000000000001`], 
+         AbsoluteThickness[2], 
+         RGBColor[0.9, 0.2, 0.2], 
+         Opacity[0.6], 
+         Dashing[0.01]], 
+        Directive[
+         PointSize[0.011000000000000001`], 
+         AbsoluteThickness[2], 
+         RGBColor[0.2, 0.4, 0.9], 
+         Opacity[1], 
+         Dashing[{0, Small}]], 
+        Directive[
+         PointSize[0.011000000000000001`], 
+         AbsoluteThickness[2], 
+         RGBColor[0.1, 0.7, 0.3], 
+         Opacity[1], 
+         Dashing[{Small, Small}]], 
+        Directive[
+         PointSize[0.011000000000000001`], 
+         AbsoluteThickness[2], 
+         RGBColor[1, 0.5, 0], 
+         Opacity[1], 
+         Dashing[{0, Small, Small, Small}]]}, {
+        Row[{
+          Subscript["\[Theta]", 1], "=", 
+          Subscript["\[Theta]", 2], "=", Rational[1, 5] Pi}], 
+        Row[{
+          Subscript["\[Theta]", 1], "=", 
+          Subscript["\[Theta]", 2], "=", Rational[2, 5] Pi}], 
+        Row[{
+          Subscript["\[Theta]", 1], "=", 
+          Subscript["\[Theta]", 2], "=", Rational[3, 5] Pi}], 
+        Row[{
+          Subscript["\[Theta]", 1], "=", 
+          Subscript["\[Theta]", 2], "=", Rational[4, 5] Pi}]}, 
+       LabelStyle -> {
+        FontFamily -> "Times New Roman", FontSize -> 26, Plain, 
+         GrayLevel[0]}, LegendMarkers -> {{
+          Graphics[{{
+             GrayLevel[1], 
+             Disk[{0, 0}, 
+              Offset[{3, 3}]]}, 
+            AbsoluteThickness[1.5], 
+            Dashing[{}], 
+            Circle[{0, 0}, 
+             Offset[{3, 3}]]}], 9.75}, {
+          Graphics[{{
+             GrayLevel[1], 
+             Polygon[{
+               Offset[{0, 4}], 
+               Offset[{(-2) 3^Rational[1, 2], -2}], 
+               Offset[{2 3^Rational[1, 2], -2}]}]}, 
+            AbsoluteThickness[1.5], 
+            Dashing[{}], 
+            JoinedCurve[
+             Line[{
+               Offset[{0, 4}], 
+               Offset[{(-2) 3^Rational[1, 2], -2}], 
+               Offset[{2 3^Rational[1, 2], -2}], 
+               Offset[{0, 4}]}], CurveClosed -> True]}], 9.75}, {
+          Graphics[{{
+             GrayLevel[1], 
+             Polygon[{
+               Offset[{0, 3.75}], 
+               Offset[{3.75, 0}], 
+               Offset[{0, -3.75}], 
+               Offset[{-3.75, 0}]}]}, 
+            AbsoluteThickness[1.5], 
+            Dashing[{}], 
+            Line[{
+              Offset[{0, 3.75}], 
+              Offset[{3.75, 0}], 
+              Offset[{0, -3.75}], 
+              Offset[{-3.75, 0}], 
+              Offset[{0, 3.75}]}]}], 9.75}, {
+          Graphics[{{
+             GrayLevel[1], 
+             Polygon[{
+               Offset[{-2.75, -2.75}], 
+               Offset[{2.75, -2.75}], 
+               Offset[{2.75, 2.75}], 
+               Offset[{-2.75, 2.75}], 
+               Offset[{-2.75, -2.75}]}]}, 
+            AbsoluteThickness[1.5], 
+            Dashing[{}], 
+            Line[{
+              Offset[{-2.75, -2.75}], 
+              Offset[{2.75, -2.75}], 
+              Offset[{2.75, 2.75}], 
+              Offset[{-2.75, 2.75}], 
+              Offset[{-2.75, -2.75}]}]}], 9.75}}, 
+       LegendMarkerSize -> {26, 18}, LegendMargins -> 0, 
+       LegendLayout -> {"Row", 2}]], {Left, Top}, Identity]]& ],
+  AutoDelete->True,
+  Editable->True,
+  SelectWithContents->False,
+  Selectable->True]], "Output",
+ CellChangeTimes->{4.007251224888075*^9},
+ CellLabel->"Out[39]=",ExpressionUUID->"dccff2d4-4480-4b66-8d64-c4f3621288e6"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{"(*", 
+  RowBox[{"jj", "=", 
+   RowBox[{"DensityPlot", "[", 
+    RowBox[{"EN", ",", 
+     RowBox[{"{", 
+      RowBox[{"s1", ",", "0.0", ",", "2.0"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"s2", ",", "0.0", ",", "2.0"}], "}"}], ",", 
+     RowBox[{"ColorFunction", "\[Rule]", "\"\<ThermometerColors\>\""}], ",", 
+     RowBox[{"PlotLegends", "->", "Automatic"}], ",", 
+     RowBox[{"PlotRange", "->", "All"}], ",", 
+     RowBox[{"PlotPoints", "->", "80"}], ",", 
+     RowBox[{"PerformanceGoal", "->", "\"\<Speed\>\""}], ",", 
+     RowBox[{"FrameLabel", "->", 
+      RowBox[{"{", 
+       RowBox[{"\"\<\!\(\*SubscriptBox[\(s\), \(1\)]\)\>\"", 
+        ",", "\"\<\!\(\*SubscriptBox[\(s\), \(2\)]\)\>\""}], "}"}]}], ",", 
+     RowBox[{"ClippingStyle", "->", "None"}], ",", 
+     RowBox[{"Exclusions", "->", "None"}], ",", 
+     RowBox[{"FrameStyle", "->", 
+      RowBox[{"Directive", "[", 
+       RowBox[{"Black", ",", 
+        RowBox[{"Thickness", "[", "0.003", "]"}]}], "]"}]}], ",", 
+     RowBox[{"FrameTicksStyle", "->", 
+      RowBox[{"Directive", "[", 
+       RowBox[{"Black", ",", "14", ",", "Bold", ",", 
+        RowBox[{"Thickness", "[", "0.003", "]"}]}], "]"}]}], ",", 
+     RowBox[{"LabelStyle", "->", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"FontFamily", "->", "\"\<Times New Roman\>\""}], ",", "Black",
+         ",", "14", ",", "Bold"}], "}"}]}]}], "]"}]}], "*)"}]], "Input",
+ CellMargins->{{58.67596762870048, 10.}, {1., 1.}},
+ FontFamily->"Arno Pro SmText",
+ FontSize->14,
+ FontWeight->"Normal",
+ CellLabel->"In[40]:=",ExpressionUUID->"171b80d4-0ba2-4920-94a2-15e30fc85b46"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Export", "[", 
+   RowBox[{
+    RowBox[{"FileNameJoin", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"NotebookDirectory", "[", "]"}], ",", "\"\<Fig5b_R3.png\>\""}],
+       "}"}], "]"}], ",", "x", ",", "\"\<PNG\>\"", ",", 
+    RowBox[{"ImageResolution", "\[Rule]", "600"}]}], "]"}], ";"}]], "Input",
+ CellMargins->{{58.67596762870048, 10.}, {1., 1.}},
+ FontFamily->"Arno Pro SmText",
+ FontSize->14,
+ FontWeight->"Normal",
+ CellLabel->"In[41]:=",ExpressionUUID->"79777e91-b59b-49ca-b7e8-3862925fe7be"]
+},
+WindowSize->{1710, 958},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+CellContext->Notebook,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"6b07002d-9712-4999-9f6d-935dc927c31f"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[554, 20, 569, 13, 70, "Input",ExpressionUUID->"2d5e127c-9979-4a3a-a530-e587739806fa"],
+Cell[1126, 35, 716, 21, 133, "Input",ExpressionUUID->"d59ea931-7ef9-4bc2-ada7-06be7bff329f"],
+Cell[1845, 58, 1876, 65, 174, "Input",ExpressionUUID->"b4b80bd0-950e-4970-a816-ff60693e836a"],
+Cell[3724, 125, 545, 15, 70, "Input",ExpressionUUID->"7f4bab53-50c2-4f87-b4af-cc5243c16dd5"],
+Cell[4272, 142, 416, 12, 29, "Input",ExpressionUUID->"6ab1fb8f-9717-499b-a9ad-412596f38bea"],
+Cell[4691, 156, 7424, 224, 155, "Input",ExpressionUUID->"cfe28c88-aef9-4396-b999-8b8da446d78c"],
+Cell[12118, 382, 315, 8, 18, "Input",ExpressionUUID->"ce78ced8-1782-4cd3-87a4-1cfe096c1808"],
+Cell[12436, 392, 496, 14, 39, "Input",ExpressionUUID->"28aa9fd7-f04e-4e48-baf9-3903ecd6c8d3"],
+Cell[12935, 408, 590, 18, 59, "Input",ExpressionUUID->"7ae9aefd-d52c-4e82-97f6-8c7bea7f9cfb"],
+Cell[13528, 428, 906, 28, 18, "Input",ExpressionUUID->"2b6499bf-a34e-4741-82eb-58350bcf8955"],
+Cell[14437, 458, 756, 19, 101, "Input",ExpressionUUID->"95f0ef69-5ddb-4f11-8b05-7ec7659f326b"],
+Cell[15196, 479, 824, 25, 22, "Input",ExpressionUUID->"b1cc8336-983a-4468-8cdf-fde4fe2c0d48"],
+Cell[16023, 506, 527, 16, 18, "Input",ExpressionUUID->"c340f6af-aaec-499a-9a3f-b30a54ed0a19"],
+Cell[CellGroupData[{
+Cell[16575, 526, 956, 26, 49, "Input",ExpressionUUID->"73e38fc6-e33d-43b1-b81e-2dd172eb8714"],
+Cell[17534, 554, 659, 18, 23, "Print",ExpressionUUID->"aa6d13de-ef7b-485a-a5ee-25a8047ea3f7"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[18230, 577, 9642, 226, 310, "Input",ExpressionUUID->"31982978-3327-4a15-a7d1-6dbee2270cd1"],
+Cell[27875, 805, 77791, 1831, 455, "Output",ExpressionUUID->"dccff2d4-4480-4b66-8d64-c4f3621288e6"]
+}, Open  ]],
+Cell[105681, 2639, 1626, 37, 39, "Input",ExpressionUUID->"171b80d4-0ba2-4920-94a2-15e30fc85b46"],
+Cell[107310, 2678, 543, 14, 18, "Input",ExpressionUUID->"79777e91-b59b-49ca-b7e8-3862925fe7be"]
+}
+]
+*)
+
