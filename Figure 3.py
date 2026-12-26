@@ -117,7 +117,7 @@ def calculate_q1(r, s_values, theta=4 * np.pi / 5):
 
         qss = (
             0.25 * (meanN1 + meanN2 + np.real(meanN3) + np.real(meanN4))
-            - 0.5 * np.real(meanN5)+ 0.5 * np.real(meanN6)
+            + 0.5 * (np.real(meanN5) + np.real(meanN6))
             - 0.5 * (np.real(meanN7) + np.real(meanN8))**2
         )
         return np.real_if_close(qss)
@@ -181,7 +181,7 @@ def calculate_q2(r, s_values, theta=4 * np.pi / 5):
             )
         elif mode_index == 4:
             return (
-                phase_s1_minus * coherent_2mode(alpha - s1 / 2, -s2 / 2)
+                phase_s1_plus * coherent_2mode(alpha - s1 / 2, -s2 / 2)
                 + phase_s2_plus * coherent_2mode(-s1 / 2, alpha * np.exp(1j * curly_phi) - s2 / 2)
             )
         else:
@@ -222,7 +222,7 @@ def calculate_q2(r, s_values, theta=4 * np.pi / 5):
 
         qss = (
             0.25 * (meanN1 + meanN2 - np.real(meanN3) - np.real(meanN4))
-            - 0.5 * (np.real(meanN5) + np.real(meanN6))
+            - 0.5 * np.real(meanN5) + 0.5 * np.real(meanN6)
             - 0.5 * (np.imag(meanN7) + np.imag(meanN8))**2
         )
         return np.real_if_close(qss)
@@ -252,7 +252,7 @@ def calculate_sum(r, s_values, theta=4 * np.pi / 5):
     # =========================
     # Fock space 截断
     # =========================
-    Ncut = 16
+    Ncut = 40
 
     a = tensor(destroy(Ncut), qeye(Ncut))
     b = tensor(qeye(Ncut), destroy(Ncut))
@@ -287,7 +287,7 @@ def calculate_sum(r, s_values, theta=4 * np.pi / 5):
             )
         elif mode_index == 4:
             return (
-                phase_s1_minus * coherent_2mode(alpha - s1 / 2, -s2 / 2)
+                phase_s1_plus * coherent_2mode(alpha - s1 / 2, -s2 / 2)
                 + phase_s2_plus * coherent_2mode(-s1 / 2, alpha * np.exp(1j * beta) - s2 / 2)
             )
         else:
