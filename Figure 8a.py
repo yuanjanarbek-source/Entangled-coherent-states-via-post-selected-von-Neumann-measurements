@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import matplotlib
+matplotlib.use('macosx')
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
@@ -10,12 +12,12 @@ from scipy.linalg import expm, eigvalsh
 from scipy.special import comb, gammaln
 
 
-# =============== 1. 物理参数：标准 Fig. 8 参数 ===============
+# =============== 1. 物理参数：theta1 = 0、theta2 = 4π/5 ===============
 N = 14                             # 每个光学模式的 Fock 截断
 r = 1.0
 mu = np.pi / 2
 phi = np.pi / 2
-theta1 = 4 * np.pi / 5
+theta1 = 10 * np.pi / 12 * 0
 theta2 = 4 * np.pi / 5
 delta1 = np.pi / 2
 delta2 = np.pi / 2
@@ -23,10 +25,10 @@ s_values = (0.0, 0.5, 1.0, 1.5, 2.0)   # 每条曲线都取 s1 = s2 = s
 gamma_a = 0.5                    # 光学模式 a 的局域光子损耗率
 gamma_b = 0.5                    # 光学模式 b 的局域光子损耗率
 tau_list = np.linspace(0, 5, 101)
-y_max = 0.30                     # 标准 Fig. 8 参数下的纵轴上限
+y_max = 0.35                     # theta1=0 时最大初始负性度超过 0.30
 line_width = 2.0
 marker_size = 5.5
-output = Path(__file__).resolve().parent / 'Fig8_theta1_theta2_4pi5_labeled.png'
+output = Path(__file__).resolve().parent / 'Fig8_theta1_0_labeled.png'
 
 
 # =============== 2. 初始 ECS 和两次独立后选择 ===============
@@ -50,7 +52,7 @@ def initial_ecs_vector():
 
 # 在这一步完成 Eq. (6) 的后选择态构造；随后才以它为 Eq. (26) 的 tau=0 初态。
 def prepared_ecs(s1, s2):
-    # 两个辅助系统的弱值（标准 Fig. 8 参数下两者都非零）
+    # 两个辅助系统的弱值（theta1=0 时 Aw_x=0，Aw_y 非零）
     Aw_x = np.exp(1j * delta1) * np.tan(theta1 / 2)
     Aw_y = -1j * np.exp(1j * delta2) * np.tan(theta2 / 2)
 
@@ -135,7 +137,7 @@ def draw_figure(curves):
         spine.set_color('black')
         spine.set_linewidth(1.95)
     ax.legend(handles, [rf'$s_1=s_2={s}$' for s in s_values], loc='center right', bbox_to_anchor=(1.0, 0.36), frameon=False, fontsize=18, handlelength=39 / 18, handletextpad=0.6, labelspacing=0.35)
-    ax.text(0.965, 0.95, '(b)', transform=ax.transAxes, ha='right', va='top', fontsize=26, fontfamily='serif')  # 面板标注
+    ax.text(0.965, 0.95, '(a)', transform=ax.transAxes, ha='right', va='top', fontsize=26, fontfamily='serif')  # 面板标注
 
     tau_min, tau_max_zoom = 0.0, 0.2
     mask = (tau_list >= tau_min) & (tau_list <= tau_max_zoom)
