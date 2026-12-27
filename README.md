@@ -20,5 +20,9 @@ These scripts and notebooks accompany the paper *Reshaping nonclassical properti
 
 ## Software
 
-- Open `.nb` files in **Wolfram Mathematica**. Figures 2, 5 and 7 also use the Wolfram Quantum Framework.
+- Open `.nb` files in **Wolfram Mathematica**.
 - The **Python** scripts (`.py`) use NumPy and Matplotlib. Figures 3 and 5 also use QuTiP, and Figures 6 and 8 use SciPy. `Figure 8a.py` selects the macOS plotting backend.
+
+### Wolfram Quantum Framework
+
+The [Wolfram Quantum Framework](https://resources.wolframcloud.com/PacletRepository/resources/Wolfram/QuantumFramework/) is a Wolfram Language package for symbolic and numerical calculations with quantum states and operators. The notebooks for Figures 2, 5 and 7 load its `SecondQuantization` module to model the two optical modes. For example, [Figure 5d.nb](./Figure%205d.nb) uses `QuantumPartialTrace` to obtain the reduced state of one mode and then calculates its linear entropy.
