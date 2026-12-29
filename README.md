@@ -22,6 +22,7 @@ The coherent amplitude is *r*. The couplings vary together (*s*₁ = *s*₂ = *s
 | **Figure.5(f)** | Linear entropy | *s*₁, *s*₂ | [Figure 5f.nb](./Figure%205f.nb) | [Figure 5f.py](./Figure%205f.py) |
 | **Figure.6** | Effective QCRB | *N*<sub>post</sub>, θ₁, θ₂ | [Figure 6.nb](./Figure%206.nb) | [Figure 6.py](./Figure%206.py) |
 | **Figure.7** | State fidelity | *s* | [Figure 7.nb](./Figure%207.nb) | — |
+| **Figure.8** | Negativity (a and b) | *τ* | [Figure 8.nb](./Figure%208.nb) | [Figure 8.py](./Figure%208.py) |
 | **Figure.8(a)** | Negativity (θ₁ ≠ θ₂) | *τ* | [Figure 8.nb](./Figure%208.nb) | [Figure 8a.py](./Figure%208a.py) |
 | **Figure.8(b)** | Negativity (θ₁ = θ₂) | *τ* | [Figure 8.nb](./Figure%208.nb) | [Figure 8b.py](./Figure%208b.py) |
 
