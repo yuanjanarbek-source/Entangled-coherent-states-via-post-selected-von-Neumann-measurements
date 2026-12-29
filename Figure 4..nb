@@ -386,8 +386,8 @@ pressionUUID->"3d9866b3-f8bf-439c-9fb6-f269e0ed6333"]
 
 Cell[CellGroupData[{
 
-Cell["3. \:4e0a\:6392\:ff1a\:53cc\:6a21\:4f4d\:79fb\:5b87\:79f0\:671f\:671b\
-\:503c", "Section",ExpressionUUID->"3f083176-d5ce-4292-8e77-044705d60a72"],
+Cell["3. Expectation Values of the Two-Mode Displaced Parity Operator (Upper \
+Row)", "Section",ExpressionUUID->"3f083176-d5ce-4292-8e77-044705d60a72"],
 
 Cell[BoxData[
  RowBox[{"(", 
