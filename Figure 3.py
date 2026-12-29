@@ -39,7 +39,7 @@ def calculate_q1(r, s_values, theta=4 * np.pi / 5):
     DD = (1 - A) * (1 - B)
 
     # =========================
-    # Fock space 截断
+    # Fock space cutoff
     # =========================
     Ncut = 40
 
@@ -47,7 +47,7 @@ def calculate_q1(r, s_values, theta=4 * np.pi / 5):
     b = tensor(qeye(Ncut), destroy(Ncut))
 
     # =========================
-    # 双模相干态
+    # Two-mode coherent state
     # =========================
     def coherent_2mode(x, y):
         return tensor(coherent(Ncut, x), coherent(Ncut, y))
@@ -92,7 +92,7 @@ def calculate_q1(r, s_values, theta=4 * np.pi / 5):
         return phi.unit()
 
     # =========================
-    # 算符
+    # Operators
     # =========================
     nOp1 = a.dag() * a
     nOp2 = b.dag() * b
@@ -144,7 +144,7 @@ def calculate_q2(r, s_values, theta=4 * np.pi / 5):
     DD = (1 - A) * (1 - B)
 
     # =========================
-    # Fock space 截断
+    # Fock space cutoff
     # =========================
     Ncut = 40
 
@@ -152,7 +152,7 @@ def calculate_q2(r, s_values, theta=4 * np.pi / 5):
     b = tensor(qeye(Ncut), destroy(Ncut))
 
     # =========================
-    # 双模相干态
+    # Two-mode coherent state
     # =========================
     def coherent_2mode(x, y):
         return tensor(coherent(Ncut, x), coherent(Ncut, y))
@@ -197,7 +197,7 @@ def calculate_q2(r, s_values, theta=4 * np.pi / 5):
         return phi.unit()
 
     # =========================
-    # 算符
+    # Operators
     # =========================
     nOp1 = a.dag() * a
     nOp2 = b.dag() * b
@@ -250,7 +250,7 @@ def calculate_sum(r, s_values, theta=4 * np.pi / 5):
     DD = (1 - A) * (1 - B)
 
     # =========================
-    # Fock space 截断
+    # Fock space cutoff
     # =========================
     Ncut = 40
 
@@ -258,7 +258,7 @@ def calculate_sum(r, s_values, theta=4 * np.pi / 5):
     b = tensor(qeye(Ncut), destroy(Ncut))
 
     # =========================
-    # 双模相干态
+    # Two-mode coherent state
     # =========================
     def coherent_2mode(x, y):
         return tensor(coherent(Ncut, x), coherent(Ncut, y))
@@ -305,7 +305,7 @@ def calculate_sum(r, s_values, theta=4 * np.pi / 5):
         return phi / np.sqrt(norm)
 
     # =========================
-    # 算符
+    # Operators
     # =========================
     #nOp1 = a.dag() * a.dag() * a * a
     nOp1 = a * a * b * b

@@ -10,10 +10,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[       154,          7]
-NotebookDataLength[    122295,       2852]
-NotebookOptionsPosition[    120086,       2814]
-NotebookOutlinePosition[    120542,       2832]
-CellTagsIndexPosition[    120499,       2829]
+NotebookDataLength[    122357,       2853]
+NotebookOptionsPosition[    120129,       2814]
+NotebookOutlinePosition[    120604,       2833]
+CellTagsIndexPosition[    120561,       2830]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
@@ -2779,8 +2779,8 @@ eewOC8r+zvswIw1qHoeD3OI8n+7T8fYA5N3cJw==
    3.9764197506579227`*^9}, 3.9764208724477463`*^9, 3.9764209692432365`*^9, 
    3.981157896820711*^9, 3.98264480593132*^9, 3.997781362595269*^9, 
    3.997841475339488*^9, 3.9980229513242693`*^9, 4.007289251284334*^9, 
-   4.0072897783404713`*^9, 4.007291389232535*^9},
- CellLabel->"Out[34]=",ExpressionUUID->"2916676a-276a-406c-a232-eaec5eb7e672"]
+   4.0072897783404713`*^9, 4.007291389232535*^9, 4.007304722231735*^9},
+ CellLabel->"Out[34]=",ExpressionUUID->"c00ae3c9-d052-49aa-800b-a889773d08ea"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -2804,8 +2804,8 @@ Cell[BoxData[
 
 Cell[BoxData["\<\"/Users/jana/Desktop/Fidelity2_ECS_style.png\"\>"], "Output",
  CellChangeTimes->{3.998022951466713*^9, 3.998023107667992*^9, 
-  4.007291389771867*^9},
- CellLabel->"Out[35]=",ExpressionUUID->"f49670d4-8f9f-4516-ba85-b98195df469e"]
+  4.007291389771867*^9, 4.00730472276305*^9},
+ CellLabel->"Out[35]=",ExpressionUUID->"7e29727b-d83b-4373-a58a-58878878fbe1"]
 }, Open  ]],
 
 Cell[BoxData[" "], "Input",
@@ -2815,6 +2815,7 @@ Cell[BoxData[" "], "Input",
 WindowToolbars->"MultipurposeBar",
 WindowSize->{1710, 961},
 WindowMargins->{{0, Automatic}, {Automatic, 0}},
+LightDark->"Dark",
 Magnification:>1.5 Inherited,
 FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
 StyleDefinitions->"Default.nb",
@@ -2847,16 +2848,14 @@ Cell[20647, 564, 1128, 26, 45, "Input",ExpressionUUID->"86cf5e42-6d3c-ae45-9104-
 Cell[21778, 592, 787, 21, 44, "Input",ExpressionUUID->"d45910ae-50fd-7041-909c-3caccaa50c01"],
 Cell[CellGroupData[{
 Cell[22590, 617, 6765, 148, 353, "Input",ExpressionUUID->"9c7c34f3-6184-ec41-ac90-d36108c2fe3c"],
-Cell[29358, 767, 89502, 2015, 682, "Output",ExpressionUUID->"2916676a-276a-406c-a232-eaec5eb7e672"]
+Cell[29358, 767, 89524, 2015, 682, "Output",ExpressionUUID->"c00ae3c9-d052-49aa-800b-a889773d08ea"]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[118897, 2787, 773, 15, 44, "Input",ExpressionUUID->"649ccd1c-a80d-0748-b34c-0cd09b6ccce6"],
-Cell[119673, 2804, 246, 3, 50, "Output",ExpressionUUID->"f49670d4-8f9f-4516-ba85-b98195df469e"]
+Cell[118919, 2787, 773, 15, 44, "Input",ExpressionUUID->"649ccd1c-a80d-0748-b34c-0cd09b6ccce6"],
+Cell[119695, 2804, 267, 3, 50, "Output",ExpressionUUID->"7e29727b-d83b-4373-a58a-58878878fbe1"]
 }, Open  ]],
-Cell[119934, 2810, 148, 2, 44, "Input",ExpressionUUID->"5c433e54-da58-40f3-9955-f9d09d517b21"]
+Cell[119977, 2810, 148, 2, 44, "Input",ExpressionUUID->"5c433e54-da58-40f3-9955-f9d09d517b21"]
 }
 ]
 *)
-
-(* End of internal cache information *)
 
